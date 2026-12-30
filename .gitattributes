@@ -3,3 +3,5 @@
 *.png binary
 *.jpg binary
 *.woff2 binary
+*.ipa binary
+*.apk binary

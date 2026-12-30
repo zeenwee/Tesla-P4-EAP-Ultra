@@ -34,7 +34,7 @@ ETH&#8209;M（以太网）× Wi&#8209;Fi C5 × Wi&#8209;Fi C6 &nbsp;·&nbsp; 同
 | 🧩 **Android 工程源码** | [`android-apk/`](android-apk)（Android Studio 可直接打开，纯 Java） |
 | 🌐 **蓝牙控制页（Web，免安装）** | [`P4-3CAN-BLE控制页.html`](release/P4-3CAN-BLE控制页.html)（桌面 Chrome / Edge；iPhone 用 Bluefy 浏览器打开） |
 | 📖 **操作手册**（全功能说明书） | [`PDF`](docs/P4-3CAN-ETH-WIFI-V2.0-功能说明书.pdf) · [`HTML`](docs/P4-3CAN-ETH-WIFI-V2.0-功能说明书.html) |
-| 🍎 **iOS** | 原生 App 稍后上传；当前可先用 Web 蓝牙页 + Bluefy，开发资料见 [`share/p4-3can-ble-ios/`](share/p4-3can-ble-ios/README-苹果版开发说明.md) |
+| 🍎 **iOS App**（iPhone · iOS 15.0+ · 未签名需自签） | [`P4-3CAN-BLE控制-iOS-v1.0-unsigned.ipa`](release/P4-3CAN-BLE控制-iOS-v1.0-unsigned.ipa)（186 KB） · [Release 附件](https://github.com/zeenwee/waveshare-P4-EAP-Ultra/releases/download/v2.0-20261230/P4-3CAN-BLE-Control-iOS-v1.0-unsigned.ipa)（AltStore / Sideloadly / 爱思助手自签；不想自签可继续用 Web 蓝牙页 + Bluefy） |
 | 🧾 校验信息 | [`SHA256SUMS.txt`](release/P4-3CAN-ETH-WIFI-V2.0/SHA256SUMS.txt) · [`build-info.json`](release/P4-3CAN-ETH-WIFI-V2.0/build-info.json) · [`测试说明.txt`](release/P4-3CAN-ETH-WIFI-V2.0/测试说明.txt) |
 
 > ⚠️ **免责声明**：本项目涉及车辆 CAN 总线改写与驾驶相关功能，**仅限封闭场地、车辆静止且安全条件满足时个人学习研究使用**。
@@ -63,6 +63,7 @@ ETH&#8209;M（以太网）× Wi&#8209;Fi C5 × Wi&#8209;Fi C6 &nbsp;·&nbsp; 同
 - [九、文档索引](#九文档索引)
 - [十、已知限制与未验证项](#十已知限制与未验证项)
 - [十一、致谢与许可](#十一致谢与许可)
+- [十二、仓库数据](#十二仓库数据)
 
 ---
 
@@ -280,8 +281,9 @@ flowchart LR
 | --- | --- | --- |
 | **Android** | [`P4-3CAN-BLE控制-Android-v1.0.apk`](release/P4-3CAN-BLE控制-Android-v1.0.apk) | 原生 BLE 桥接（WebView 内嵌同一份控制页）；无需连热点，主界面即全部功能；适配折叠屏；Android 8.0+ |
 | **Android 源码** | [`android-apk/`](android-apk) | Android Studio 工程（纯 Java：`MainActivity` / `BleManager` / `NativeBridge`），`build_apk.ps1` 一键重打包 |
+| **iOS** | [`P4-3CAN-BLE控制-iOS-v1.0-unsigned.ipa`](release/P4-3CAN-BLE控制-iOS-v1.0-unsigned.ipa) | 原生 BLE 桥接（WKWebView 内嵌同一份控制页，`window.P4Native`）；**iPhone · iOS 15.0+**；`P4-3CAN 蓝牙控制` v1.0（Bundle ID `com.p4can.blecontrol`）；**未签名 Release 构建**，需用 AltStore / Sideloadly / 爱思助手「IPA 签名」或 TrollStore 自签安装 |
 | **Web 蓝牙控制页** | [`P4-3CAN-BLE控制页.html`](release/P4-3CAN-BLE控制页.html) | Web Bluetooth，免安装：桌面 Chrome / Edge；**iPhone 用 Bluefy 浏览器打开**（iOS 的 Safari / WKWebView 不支持 Web Bluetooth） |
-| **iOS 开发资料** | [`share/p4-3can-ble-ios/`](share/p4-3can-ble-ios/README-苹果版开发说明.md) | BLE 协议、CoreBluetooth 要点、WKWebView `window.P4Native` 桥接约定、Android 参考源码、截图；**原生 iOS App 稍后上传** |
+| **iOS 开发资料** | [`share/p4-3can-ble-ios/`](share/p4-3can-ble-ios/README-苹果版开发说明.md) | BLE 协议、CoreBluetooth 要点、WKWebView `window.P4Native` 桥接约定、Android 参考源码、截图 |
 
 **蓝牙协议速查**
 
@@ -308,15 +310,17 @@ P4-CAN-Universal-v3.29.3/        固件源码（Arduino sketch：.ino + 118 个�
   ├─ dashboard_source.html       网页控制面板源（构建时烘焙成 index_html.h）
   └─ tools/build_dashboard.py    面板烘焙脚本
 build.ps1                        编译脚本（arduino-cli，见第八节）
-tools/                           构建标识 / 刷机 / 离线预览 / BLE CLI / 宿主离线测试（host_tests/）
+tools/                           构建标识 / 刷机 / 离线预览 / BLE CLI / 统计图更新 / 宿主离线测试（host_tests/）
 docs/                            文档（操作手册 PDF/HTML、离车泊入基线、电源状态机、车型识别、诊断报告）
-  ├─ images/                     README 截图与徽章
+  ├─ images/                     README 截图、徽章与统计图（stats-zh.svg / stats-en.svg）
+  ├─ stats/history.json          访问量与 Star 的逐日历史（统计图数据源）
   └─ DEVLOG-README.md            完整开发日志（原 README，39 节）
+.github/workflows/               每日自动刷新统计图（update-stats.yml）
 preview/                         离线预览 HTML（ui-preview.html，双击可看）与历史截图
 share/                           BLE 控制页 / iOS 开发资料 / 安卓工程副本 / 开发包 zip
 android-apk/                     Android 蓝牙控制 App 工程源码（Kotlin 无需，纯 Java；Android Studio 可开）
 capture/                         实车抓包回放数据（CSV）与参考（DBC / 信号表）
-release/                         最新发布包（C5 + C6 双变体）、Android APK、BLE 控制页
+release/                         最新发布包（C5 + C6 双变体）、Android APK / iOS IPA、BLE 控制页
 ```
 
 ---
@@ -374,7 +378,7 @@ python tools\make_offline_preview.py   # 读 dashboard_source.html → preview\u
 - **离车泊入**：已在部分车型（Model Y Legacy）上做过实车流程测试与抓包核对；本车 `0x24E` 车位帧恒零时使用 `0x399 ready` 回退判定。不同车型 / 车机版本表现可能不同，注入安全状态帧的种子与分页规则已做自动识别。
 - **`0x331`**：休眠期补发 / 唤醒补发的时序依赖车机版本，需以实车为准；上午报告中的 P0‑1（0x331 无 bus‑off 熔断）尚未修复。
 - **ETH‑M 板**：无 Wi‑Fi / 蓝牙，`/api/wifi/*`、`/api/s3xy/*` 返回兼容应答（写操作 409），依赖蓝牙的功能（自动换挡、S3XY）不可用。
-- **iOS**：原生 App 尚未上传（稍后补充）；当前请用 Web 蓝牙页 + Bluefy 浏览器。
+- **iOS**：安装包为未签名 Release 构建（未提供 TestFlight 链接），需自签后安装（AltStore / Sideloadly / 爱思助手「IPA 签名」，或视 iOS 版本用 TrollStore）；要求 **iPhone · iOS 15.0+**（未适配 iPad）。不想自签可继续用 Web 蓝牙页 + Bluefy 浏览器。
 - **截图**：均来自仓库内离线预览页面（模拟数据），非实车数据。
 - 其他功能默认值、接口字段与原因码表见操作手册与开发日志。
 
@@ -386,3 +390,12 @@ python tools\make_offline_preview.py   # 读 dashboard_source.html → preview\u
 - 硬件：Waveshare ESP32‑P4‑ETH‑M / ESP32‑P4‑WIFI6‑DB（C5 / C6）
 - 许可证：**GNU General Public License v3.0**（[`LICENSE.txt`](LICENSE.txt)）。本仓库为上游衍生作品，同样以 GPL‑3.0 发布；再分发或二次修改请遵守 GPL‑3.0（保留版权声明、附源码、同许可）。
 - 本项目仅供个人学习研究，不提供任何明示或暗示的担保；使用造成的任何直接或间接损失由使用者自行承担。
+
+---
+
+## 十二、仓库数据
+
+<p align="center"><img src="docs/images/stats-zh.svg" width="880" alt="仓库数据：近 14 天访问量趋势与 Star 累计趋势" /></p>
+
+<p align="center"><sub>访问量来自 GitHub Traffic API（14 天滚动窗口，历史逐日累计）；Star 数来自 GitHub Stargazers API。<br />
+图表由 <code>.github/workflows/update-stats.yml</code> 每日自动生成（脚本 <code>tools/update_stats.py</code>，数据源 <code>docs/stats/history.json</code>）。</sub></p>

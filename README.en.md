@@ -34,7 +34,7 @@ ETH&#8209;M (Ethernet) × Wi&#8209;Fi C5 × Wi&#8209;Fi C6 &nbsp;·&nbsp; one fi
 | 🧩 **Android source** | [`android-apk/`](android-apk) (open directly in Android Studio, pure Java) |
 | 🌐 **BLE control page (web, no install)** | [`P4-3CAN-BLE控制页.html`](release/P4-3CAN-BLE控制页.html) (desktop Chrome / Edge; on iPhone open it in the Bluefy browser) |
 | 📖 **User manual** (full feature manual, Chinese) | [`PDF`](docs/P4-3CAN-ETH-WIFI-V2.0-功能说明书.pdf) · [`HTML`](docs/P4-3CAN-ETH-WIFI-V2.0-功能说明书.html) |
-| 🍎 **iOS** | native app to be uploaded later; for now use the web BLE page + Bluefy, dev kit in [`share/p4-3can-ble-ios/`](share/p4-3can-ble-ios/README-苹果版开发说明.md) |
+| 🍎 **iOS app** (iPhone · iOS 15.0+ · unsigned, self-sign) | [`P4-3CAN-BLE控制-iOS-v1.0-unsigned.ipa`](release/P4-3CAN-BLE控制-iOS-v1.0-unsigned.ipa) (186 KB) · [Release asset](https://github.com/zeenwee/waveshare-P4-EAP-Ultra/releases/download/v2.0-20261230/P4-3CAN-BLE-Control-iOS-v1.0-unsigned.ipa) (sideload with AltStore / Sideloadly / TrollStore; or keep using the web BLE page + Bluefy) |
 | 🧾 Checksums & build info | [`SHA256SUMS.txt`](release/P4-3CAN-ETH-WIFI-V2.0/SHA256SUMS.txt) · [`build-info.json`](release/P4-3CAN-ETH-WIFI-V2.0/build-info.json) · [`测试说明.txt`](release/P4-3CAN-ETH-WIFI-V2.0/测试说明.txt) |
 
 > ⚠️ **Disclaimer**: this project rewrites CAN bus frames and implements driving-related features. **Use it for personal study and research only, in closed areas, with the vehicle stationary and all safety conditions met.**
@@ -63,6 +63,7 @@ ETH&#8209;M (Ethernet) × Wi&#8209;Fi C5 × Wi&#8209;Fi C6 &nbsp;·&nbsp; one fi
 - [9. Documentation](#9-documentation)
 - [10. Known limitations & unverified items](#10-known-limitations--unverified-items)
 - [11. Credits & license](#11-credits--license)
+- [12. Repository stats](#12-repository-stats)
 
 ---
 
@@ -280,8 +281,9 @@ The web dashboard and the apps share one UI and the same `/api/` protocol:
 | --- | --- | --- |
 | **Android** | [`P4-3CAN-BLE控制-Android-v1.0.apk`](release/P4-3CAN-BLE控制-Android-v1.0.apk) | Native BLE bridge (WebView embedding the same control page); no hotspot needed, full feature set on launch; foldable-friendly; Android 8.0+ |
 | **Android source** | [`android-apk/`](android-apk) | Android Studio project (pure Java: `MainActivity` / `BleManager` / `NativeBridge`), `build_apk.ps1` rebuilds in one step |
+| **iOS** | [`P4-3CAN-BLE控制-iOS-v1.0-unsigned.ipa`](release/P4-3CAN-BLE控制-iOS-v1.0-unsigned.ipa) | Native BLE bridge (WKWebView embedding the same control page, `window.P4Native`); **iPhone · iOS 15.0+**; `P4-3CAN 蓝牙控制` v1.0 (bundle ID `com.p4can.blecontrol`); **unsigned Release build** — sideload with AltStore / Sideloadly / TrollStore (or 爱思助手 on Windows) |
 | **Web BLE control page** | [`P4-3CAN-BLE控制页.html`](release/P4-3CAN-BLE控制页.html) | Web Bluetooth, no install: desktop Chrome / Edge; **on iPhone open it in the Bluefy browser** (iOS Safari / WKWebView has no Web Bluetooth) |
-| **iOS dev kit** | [`share/p4-3can-ble-ios/`](share/p4-3can-ble-ios/README-苹果版开发说明.md) | BLE protocol, CoreBluetooth notes, WKWebView `window.P4Native` bridge contract, Android reference source, screenshots; **the native iOS app will be uploaded later** |
+| **iOS dev kit** | [`share/p4-3can-ble-ios/`](share/p4-3can-ble-ios/README-苹果版开发说明.md) | BLE protocol, CoreBluetooth notes, WKWebView `window.P4Native` bridge contract, Android reference source, screenshots |
 
 **BLE protocol quick reference**
 
@@ -308,15 +310,17 @@ P4-CAN-Universal-v3.29.3/        firmware source (Arduino sketch: .ino + 118 hea
   ├─ dashboard_source.html       web dashboard source (baked into index_html.h at build time)
   └─ tools/build_dashboard.py    dashboard baking script
 build.ps1                        build script (arduino-cli, see section 8)
-tools/                           build identity / flasher / offline preview / BLE CLI / host tests (host_tests/)
+tools/                           build identity / flasher / offline preview / BLE CLI / stats updater / host tests (host_tests/)
 docs/                            documentation (user manual PDF/HTML, Away Park baseline, power FSM, profile detection, investigations)
-  ├─ images/                     README screenshots and badges
+  ├─ images/                     README screenshots, badges and stats charts (stats-zh.svg / stats-en.svg)
+  ├─ stats/history.json          daily history of views and stars (data source for the charts)
   └─ DEVLOG-README.md            full development log (the original README, 39 sections)
+.github/workflows/               daily stats chart refresh (update-stats.yml)
 preview/                         offline preview HTML (ui-preview.html, open in a browser) and older screenshots
 share/                           BLE control page / iOS dev kit / Android source copy / dev-kit zip
 android-apk/                     Android BLE control app source (pure Java; open in Android Studio)
 capture/                         real-vehicle capture data (CSV) and references (DBC / signal tables)
-release/                         latest release package (C5 + C6), Android APK, BLE control page
+release/                         latest release package (C5 + C6), Android APK / iOS IPA, BLE control page
 ```
 
 ---
@@ -376,7 +380,7 @@ Most documents are written in Chinese (the project's working language).
 - **Away Park**: the flow has been tested and capture-verified on some vehicles (Model Y Legacy); when the vehicle's `0x24E` slot frames are all zero, the firmware falls back to the `0x399 ready` bit. Behaviour may differ across models / infotainment versions; the 0x3A1 seed and paging are auto-detected.
 - **`0x331`**: sleep / wake replay timing depends on the infotainment version — verify in a vehicle; the P0-1 item (no bus-off fuse for 0x331) is not fixed yet.
 - **ETH-M board**: no Wi-Fi / Bluetooth; `/api/wifi/*` and `/api/s3xy/*` reply with compatibility stubs (writes return 409), and Bluetooth-dependent features (auto gear shift, S3XY) are unavailable.
-- **iOS**: the native app has not been uploaded yet (coming later); for now use the web BLE page in the Bluefy browser.
+- **iOS**: the IPA is an unsigned Release build (no TestFlight link), so it must be self-signed before installing (AltStore / Sideloadly / TrollStore, or 爱思助手 on Windows); requires **iPhone · iOS 15.0+** (not adapted for iPad). Alternatively keep using the web BLE page in the Bluefy browser.
 - **Screenshots**: all come from the in-repo offline preview (mock data), not from a live vehicle.
 - Defaults, API fields and the reason-code table are documented in the user manual and the development log.
 
@@ -388,3 +392,12 @@ Most documents are written in Chinese (the project's working language).
 - Hardware: Waveshare ESP32-P4-ETH-M / ESP32-P4-WIFI6-DB (C5 / C6).
 - License: **GNU General Public License v3.0** ([`LICENSE.txt`](LICENSE.txt)). This repository is a derivative work and is released under GPL-3.0 as well; redistribution or modification must comply with GPL-3.0 (keep copyright notices, provide sources, same license).
 - This project is for personal study and research only, with no warranty of any kind; any direct or indirect loss from its use is the user's own responsibility.
+
+---
+
+## 12. Repository stats
+
+<p align="center"><img src="docs/images/stats-en.svg" width="880" alt="Repository stats: 14-day view trend and cumulative star trend" /></p>
+
+<p align="center"><sub>Views come from the GitHub Traffic API (rolling 14-day window, accumulated day by day); stars come from the GitHub Stargazers API.<br />
+Charts are refreshed daily by <code>.github/workflows/update-stats.yml</code> (script <code>tools/update_stats.py</code>, data in <code>docs/stats/history.json</code>).</sub></p>
