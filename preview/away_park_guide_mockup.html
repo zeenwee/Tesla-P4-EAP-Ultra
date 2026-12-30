@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>离车泊入 · 分步引导动效（方案 mockup）</title>
+<style>
+:root{
+  --bg1:#edf1df;--bg2:#dde6c8;
+  --ink:#08080c;--muted:#5a5a66;--muted2:#86868f;
+  --glass:rgba(255,255,255,.74);
+  --glass-strong:rgba(255,255,255,.92);
+  --hair:rgba(60,60,67,.13);
+  --blue:#0a6fd8;--green:#1e8e3e;--amber:#96620a;--red:#cc2a20;
+  --shadow:0 16px 44px rgba(16,24,40,.075);
+  --shadow-sm:0 6px 20px rgba(16,24,40,.08);
+  --r-card:26px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{
+  min-height:100vh;
+  background:linear-gradient(180deg,var(--bg1),var(--bg2));
+  color:var(--ink);
+  font-family:-apple-system,"SF Pro Text","SF Pro Display",BlinkMacSystemFont,"PingFang SC","Segoe UI Variable Text","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;letter-spacing:-.1px;
+  display:flex;flex-direction:column;align-items:center;padding:18px 12px 40px;
+}
+.toolbar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:14px;max-width:760px}
+.toolbar button{
+  border:1px solid var(--hair);background:rgba(255,255,255,.8);color:var(--muted);
+  padding:7px 11px;border-radius:99px;font-size:12px;cursor:pointer;font-family:inherit;
+  transition:all .18s ease;
+}
+.toolbar button.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 6px 16px rgba(10,111,216,.28)}
+.phone{
+  width:390px;max-width:100%;
+  border-radius:38px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.22));
+  border:1px solid rgba(255,255,255,.7);
+  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.8);
+  padding:14px 12px 18px;
+}
+.card{
+  background:linear-gradient(158deg,var(--glass-strong),var(--glass));
+  border:1px solid rgba(255,255,255,.72);
+  border-radius:var(--r-card);
+  box-shadow:var(--shadow-sm),inset 0 1px 0 rgba(255,255,255,.85);
+  padding:16px 16px 14px;
+  position:relative;overflow:hidden;
+}
+.cardhead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.cardhead h2{margin:0;font-size:17px;font-weight:700;letter-spacing:-.2px;display:flex;align-items:center;gap:8px}
+.cardhead h2 .p4{
+  width:26px;height:26px;border-radius:9px;background:rgba(10,111,216,.12);color:var(--blue);
+  display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;
+}
+.cardhead .sub{font-size:11px;color:var(--muted2);margin-top:4px;letter-spacing:0}
+.sw{width:46px;height:27px;border-radius:99px;background:#d9dbe5;position:relative;flex:0 0 auto;transition:background .25s ease}
+.sw::after{content:"";position:absolute;top:2.5px;left:2.5px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .25s cubic-bezier(.22,.9,.24,1)}
+.sw.on{background:var(--green)}
+.sw.on::after{transform:translateX(19px)}
+
+/* ── 安全门禁横幅（页面最显眼位置） ── */
+.doorbar{
+  margin-top:13px;border-radius:16px;padding:11px 12px;display:flex;gap:9px;align-items:flex-start;
+  font-size:13px;line-height:1.45;font-weight:650;letter-spacing:-.1px;
+  border:1px solid transparent;transition:background .3s ease,color .3s ease;
+}
+.doorbar .ic{font-size:15px;line-height:1.2;flex:0 0 auto}
+.doorbar small{display:block;font-weight:450;font-size:11.5px;opacity:.82;margin-top:2px}
+.doorbar.ok{background:rgba(30,142,62,.12);border-color:rgba(30,142,62,.28);color:var(--green)}
+.doorbar.wait{background:rgba(10,111,216,.09);border-color:rgba(10,111,216,.22);color:var(--blue)}
+.doorbar.no{background:rgba(204,42,32,.11);border-color:rgba(204,42,32,.30);color:var(--red)}
+.doorbar.warn{background:rgba(150,98,10,.12);border-color:rgba(150,98,10,.28);color:var(--amber)}
+.doorbar.none{background:rgba(60,60,67,.06);border-color:rgba(60,60,67,.12);color:var(--muted)}
+.doorbar.pulse .ic{animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.14);opacity:.72}}
+
+/* ── Hero 当前步骤 ── */
+.hero{margin-top:13px;padding:14px 14px 13px;border-radius:20px;background:rgba(255,255,255,.55);border:1px solid var(--hair)}
+.hero .kicker{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.3px}
+.hero .kicker .n{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--blue);color:#fff;font-size:11px;font-weight:800}
+.hero.wait .kicker .n{background:var(--blue)} .hero.ok .kicker .n{background:var(--green)}
+.hero.no .kicker .n{background:var(--red)} .hero.warn .kicker .n{background:var(--amber)}
+.hero h3{margin:8px 0 0;font-size:21px;line-height:1.25;font-weight:800;letter-spacing:-.4px}
+.hero p{margin:6px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted)}
+.hero .hint-live{margin-top:9px;font-size:11.5px;color:var(--muted2);display:flex;flex-wrap:wrap;gap:6px}
+.hero .hint-live .pill{padding:3px 8px;border-radius:99px;background:rgba(60,60,67,.07);color:var(--muted);font-size:11px;font-weight:600}
+.hero .hint-live .pill.ok{background:rgba(30,142,62,.12);color:var(--green)}
+.hero .hint-live .pill.bad{background:rgba(204,42,32,.12);color:var(--red)}
+
+/* ── 计时区 ── */
+.timer{margin-top:12px;display:flex;align-items:center;gap:12px;border-radius:18px;padding:11px 12px;background:rgba(255,255,255,.5);border:1px solid var(--hair);transition:all .25s ease}
+.timer.hidden{display:none}
+.ring{width:58px;height:58px;flex:0 0 auto;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .track{stroke:rgba(60,60,67,.12)}
+.ring .bar{stroke:var(--blue);stroke-linecap:round;transition:stroke-dashoffset .8s linear,stroke .3s ease;filter:drop-shadow(0 0 5px rgba(10,111,216,.35))}
+.ring.green .bar{stroke:var(--green);filter:drop-shadow(0 0 6px rgba(30,142,62,.35))}
+.ring.red .bar{stroke:var(--red);filter:drop-shadow(0 0 6px rgba(204,42,32,.4))}
+.ring .num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+.timer .tx{flex:1;min-width:0}
+.timer .tx b{display:block;font-size:15px;font-weight:800;letter-spacing:-.2px;font-variant-numeric:tabular-nums}
+.timer .tx span{display:block;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.4}
+.timer .pbar{height:4px;border-radius:99px;background:rgba(60,60,67,.12);margin-top:7px;overflow:hidden}
+.timer .pbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),#5aa9ff);transition:width .8s linear;position:relative}
+.timer.green .pbar i{background:linear-gradient(90deg,var(--green),#52c56f)}
+.timer.red .pbar i{background:linear-gradient(90deg,var(--red),#ff7a6e)}
+.timer .pbar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:shimmer 1.5s linear infinite}
+@keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+
+/* ── 步骤列表 ── */
+.steps{margin-top:14px;position:relative;padding-left:2px}
+.step{position:relative;display:flex;gap:10px;padding:7px 0;opacity:.55;transition:opacity .25s ease,transform .25s ease}
+.step .dot{width:24px;height:24px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;border:1.6px solid rgba(60,60,67,.22);color:var(--muted2);background:rgba(255,255,255,.7);position:relative;z-index:1;transition:all .25s ease}
+.step .txt{flex:1;min-width:0;padding-top:1px}
+.step .txt b{display:block;font-size:13.5px;font-weight:700;letter-spacing:-.1px}
+.step .txt span{display:block;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.45}
+.step .tag{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;height:fit-content;white-space:nowrap;align-self:center}
+.step.cur{opacity:1;transform:translateX(1px)}
+.step.cur .dot{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 0 0 5px rgba(10,111,216,.14)}
+.step.cur .dot::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1.6px solid rgba(10,111,216,.4);animation:ringpulse 1.4s ease-out infinite}
+.step.cur .tag{background:rgba(10,111,216,.12);color:var(--blue)}
+.step.cur.green .dot{background:var(--green);border-color:var(--green);box-shadow:0 0 0 5px rgba(30,142,62,.14)}
+.step.cur.green .dot::after{border-color:rgba(30,142,62,.4)}
+.step.cur.green .tag{background:rgba(30,142,62,.13);color:var(--green)}
+.step.cur.red .dot{background:var(--red);border-color:var(--red);box-shadow:0 0 0 5px rgba(204,42,32,.14)}
+.step.cur.red .dot::after{border-color:rgba(204,42,32,.4)}
+.step.cur.red .tag{background:rgba(204,42,32,.13);color:var(--red)}
+.step.cur.amber .dot{background:var(--amber);border-color:var(--amber);box-shadow:0 0 0 5px rgba(150,98,10,.14)}
+.step.cur.amber .dot::after{border-color:rgba(150,98,10,.4)}
+.step.cur.amber .tag{background:rgba(150,98,10,.13);color:var(--amber)}
+.step.done{opacity:1}
+.step.done .dot{background:rgba(30,142,62,.14);border-color:rgba(30,142,62,.5);color:var(--green)}
+.step.done .tag{background:rgba(30,142,62,.10);color:var(--green)}
+@keyframes ringpulse{0%{transform:scale(.82);opacity:.9}100%{transform:scale(1.28);opacity:0}}
+
+/* 连接线 */
+.steps::before{content:"";position:absolute;left:13px;top:14px;bottom:14px;width:2px;background:linear-gradient(180deg,rgba(30,142,62,.35),rgba(60,60,67,.12));border-radius:2px;z-index:0}
+
+/* ── 遥测脚注 ── */
+.tel{margin-top:13px;padding-top:11px;border-top:1px dashed var(--hair);display:flex;flex-wrap:wrap;gap:6px}
+.tel .cell{flex:1 1 44%;min-width:130px;background:rgba(60,60,67,.045);border-radius:12px;padding:7px 9px}
+.tel .cell i{display:block;font-style:normal;font-size:10px;color:var(--muted2);letter-spacing:.2px}
+.tel .cell b{display:block;font-size:12px;font-weight:700;margin-top:2px}
+.tel .cell.ok b{color:var(--green)} .tel .cell.bad b{color:var(--red)} .tel .cell.warn b{color:var(--amber)}
+.btnrow{margin-top:12px;display:flex;gap:8px}
+.btn{flex:1;border:none;border-radius:99px;padding:10px 12px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer}
+.btn.primary{background:var(--blue);color:#fff;box-shadow:0 8px 18px rgba(10,111,216,.26)}
+.btn.hollow{background:rgba(204,42,32,.08);color:var(--red);border:1px solid rgba(204,42,32,.25)}
+.btn.plain{background:rgba(60,60,67,.07);color:var(--muted)}
+.note{margin-top:11px;font-size:11px;line-height:1.55;color:var(--muted2)}
+.foot{margin-top:10px;font-size:10.5px;color:var(--muted2);text-align:center}
+</style>
+</head>
+<body>
+<div class="toolbar" id="toolbar"></div>
+<div class="phone">
+  <div class="card">
+    <div class="cardhead">
+      <div><h2><span class="p4">P4</span>离车泊入（实验）</h2><div class="sub">引导动效方案 mockup · 点上方按钮切换状态看动效</div></div>
+      <div class="sw on" id="mainSw"></div>
+    </div>
+    <div class="doorbar none" id="doorbar"></div>
+    <div class="hero" id="hero"></div>
+    <div class="timer hidden" id="timer">
+      <div class="ring" id="ring">
+        <svg width="58" height="58" viewBox="0 0 58 58">
+          <circle class="track" cx="29" cy="29" r="24" fill="none" stroke-width="5"></circle>
+          <circle class="bar" id="ringbar" cx="29" cy="29" r="24" fill="none" stroke-width="5" stroke-dasharray="150.8" stroke-dashoffset="0"></circle>
+        </svg>
+        <div class="num" id="ringnum">18</div>
+      </div>
+      <div class="tx">
+        <b id="timerTitle">—</b>
+        <span id="timerSub">—</span>
+        <div class="pbar"><i id="timerBar" style="width:100%"></i></div>
+      </div>
+    </div>
+    <div class="steps" id="steps"></div>
+    <div class="tel" id="tel"></div>
+    <div class="btnrow">
+      <button class="btn primary">手动开始</button>
+      <button class="btn hollow">中止</button>
+      <button class="btn plain">复位</button>
+    </div>
+    <div class="note">动效说明：当前步骤卡片放大 + 圆点呼吸光环；倒计时用环形进度条；「先别开门 / 可以开门」为最显眼的安全门禁横幅。</div>
+  </div>
+  <div class="foot">P4-3CAN-ETH-V1.1 · 离车泊入引导（界面文案与数据字段对齐 /api/away-park/stats）</div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var STEP_TITLES = [
+    '打开总开关（授权）',
+    '选好车位 · 车辆就绪',
+    '注入安全状态帧（自动进行）',
+    '打开车门下车',
+    '关好全部车门 → 20 秒倒计时',
+    '自动开始泊车 → 完成还原'
+  ];
+  function st(list){ // list of 'done'|'cur'|'off'|'cur-green'|...
+    return list;
+  }
+  var STATES = {
+    s1: {
+      key:'未授权', sw:false,
+      step:1,
+      door:{tone:'none', icon:'ⓘ', text:'总开关未打开 — 先打开右上角开关授权', sub:'授权不会立刻注入；选好车位后才会自动开始'},
+      hero:{tone:'wait', title:'先打开「离车泊入」总开关', sub:'总开关只做授权，不会马上改写任何帧。'},
+      steps:st(['cur','off','off','off','off','off']),
+      timer:null,
+      tel:[['泊车进度','未授权'],['改写状态','未授权'],['车辆状态','未授权'],['最近情况','未授权']]
+    },
+    s2: {
+      key:'选车位中 · 先别开门', sw:true,
+      step:2,
+      door:{tone:'no', icon:'⊘', pulse:true, text:'先别开门！还没开始注入', sub:'现在开门，车机会按正常逻辑自动挂 P'},
+      hero:{tone:'wait', title:'在车机上选好车位，等车辆「就绪」', sub:'选好车位 + 车辆就绪后，模块会自动开始注入（无需点按钮）。这一步请留在车内、车门保持关闭。'},
+      steps:st(['done','cur','off','off','off','off']),
+      timer:{kind:'mmss', total:120, remain:117, title:'等待选好车位…', sub:'车位有效期 1.5s · 当前未选好 / 未就绪', green:false},
+      tel:[['泊车进度','已授权 · 未注入'],['改写状态','已授权 · 未注入'],['车辆状态','未就绪 · 先在车上选好车位'],['最近情况','—']]
+    },
+    s3: {
+      key:'注入中 · 可以开门', sw:true,
+      step:4,
+      door:{tone:'ok', icon:'✓', pulse:true, text:'注入中 — 现在可以开门下车了', sub:'先打开驾驶门，下车后关好全部车门'},
+      hero:{tone:'ok', title:'现在可以开车门了', sub:'安全状态帧已在改写（座椅/安全带/车门）。开门 → 下车 → 关好所有车门。'},
+      steps:st(['done','done','done','cur-green','off','off']),
+      timer:{kind:'mmss', total:120, remain:107, title:'注入会话剩余 01:47', sub:'本次注入开始后 120 秒内需完成「开门→全关」，超时会取消注入并还原', green:true},
+      tel:[['泊车进度','等待下车关门'],['改写状态','注入中 · 座椅/安全带/车门'],['车辆状态','就绪'],['发送 / 失败','已发送 128 · 失败 0 · 连续失败 0']]
+    },
+    s4: {
+      key:'已开门 · 等关门', sw:true,
+      step:4,
+      door:{tone:'warn', icon:'◐', pulse:true, text:'已检测到开门 — 下车后请关好全部车门', sub:'全部车门关闭并稳定 0.5 秒后进入 20 秒倒计时'},
+      hero:{tone:'ok', title:'请下车并关好所有车门', sub:'全部车门关闭且稳定 0.5 秒后，自动进入 20 秒倒计时。'},
+      steps:st(['done','done','done','cur-green','off','off']),
+      timer:{kind:'mmss', total:120, remain:99, title:'注入会话剩余 01:39', sub:'等待车门全关（去抖 0.5s）', green:true},
+      tel:[['泊车进度','等待下车关门'],['车门状态','已检测到开门 · 等待全关'],['改写状态','注入中 · 座椅/安全带/车门'],['发送 / 失败','已发送 214 · 失败 0']]
+    },
+    s5: {
+      key:'车门全关 · 20s 倒计时', sw:true,
+      step:5,
+      door:{tone:'ok', icon:'✓', text:'车门已全关 — 不要再次开门，远离车辆', sub:'倒计时结束会自动开始泊车，期间开门会取消倒计时'},
+      hero:{tone:'wait', title:'车门已全关，倒计时中', sub:'倒计时到点后自动进入「开始泊车」，请站到车外安全位置。'},
+      steps:st(['done','done','done','done','cur','off']),
+      timer:{kind:'ss', total:20, remain:18, title:'18 秒后自动开始泊车', sub:'期间任何车门再次打开 → 回到「等待全关」重新计时', green:true},
+      tel:[['泊车进度','车门全关 · 20 秒倒计时'],['车门状态','全部关闭'],['改写状态','注入中'],['最近情况','车门全关 · 20 秒倒计时中']]
+    },
+    s6: {
+      key:'自动泊车进行中', sw:true,
+      step:6,
+      door:{tone:'ok', icon:'✓', text:'泊车中 — 请保持远离车辆、随时可点「中止」', sub:'泊车完成会自动停止改写并还原原车帧'},
+      hero:{tone:'wait', title:'自动泊车中…', sub:'车辆正在自行泊入；完成后停止改写并还原原车帧（车机应自动挂 P 并锁车）。'},
+      steps:st(['done','done','done','done','done','cur']),
+      timer:{kind:'mmss', total:120, remain:102, title:'泊车流程剩余 01:42', sub:'已发送开始码 (0x293=12) · 等待车机完成泊车', green:false},
+      tel:[['泊车进度','开始泊车 · 泊车中'],['本次请求 / 剩余','开始 · 剩余 102 秒'],['改写状态','注入中'],['发送 / 失败','已发送 1240 · 失败 0']]
+    },
+    s7: {
+      key:'泊车完成', sw:true,
+      step:6,
+      door:{tone:'ok', icon:'✓', text:'泊车完成 — 原车帧已还原', sub:'8 秒后自动回待命；如需再次使用请重新选车位'},
+      hero:{tone:'ok', title:'泊车完成 · 原车帧已还原', sub:'已挂 P 挡 · 恢复原车座椅/安全带/车门状态。'},
+      steps:st(['done','done','done','done','done','done-green']),
+      timer:null,
+      tel:[['泊车进度','完成 · 已挂 P 挡'],['改写状态','已还原原车帧'],['车辆状态','已泊入'],['最近情况','已挂 P 挡']]
+    },
+    s8: {
+      key:'条件丢失 · 宽限中', sw:true,
+      step:3,
+      door:{tone:'warn', icon:'⚠', pulse:true, text:'条件暂时丢失 — 不要开门！', sub:'宽限 1.0 秒内恢复则继续；超时会取消注入并还原原车帧（此时开门会挂 P）'},
+      hero:{tone:'warn', title:'等待条件恢复…（车位/就绪信号丢失）', sub:'期间务必保持车门关闭，等横幅重新变绿「注入中」后再开门。'},
+      steps:st(['done','cur-amber','cur-amber','off','off','off']),
+      timer:{kind:'grace', title:'宽限剩余 0.7 / 1.0 秒', sub:'已注入 45 秒 · 条件失效超 1s 将取消注入', green:false},
+      tel:[['泊车进度','等待下车关门'],['车辆状态','未就绪 · 条件失效中'],['改写状态','注入中'],['最近情况','等待条件恢复']]
+    }
+  };
+  var ORDER = ['s1','s2','s3','s4','s5','s6','s7','s8'];
+  var currentKey = 's3';
+
+  function el(id){ return document.getElementById(id); }
+  function render(key){
+    currentKey = key;
+    var S = STATES[key];
+    // toolbar
+    var tb = el('toolbar'); tb.innerHTML = '';
+    ORDER.forEach(function(k){
+      var b = document.createElement('button');
+      b.textContent = STATES[k].key;
+      if(k === key) b.className = 'on';
+      b.onclick = function(){ location.hash = k; render(k); };
+      tb.appendChild(b);
+    });
+    // switch
+    el('mainSw').className = 'sw' + (S.sw ? ' on' : '');
+    // door bar
+    var db = el('doorbar');
+    db.className = 'doorbar ' + S.door.tone + (S.door.pulse ? ' pulse' : '');
+    db.innerHTML = '<span class="ic">' + S.door.icon + '</span><span>' + S.door.text + '<small>' + (S.door.sub || '') + '</small></span>';
+    // hero
+    var h = el('hero');
+    h.className = 'hero ' + S.hero.tone;
+    var stepNo = Math.min(S.step, 6);
+    h.innerHTML = '<div class="kicker"><span class="n">第 ' + stepNo + ' / 6 步</span><span>' + (S.door.tone === 'no' ? '现在先别做这一步' : '当前应做') + '</span></div>'
+      + '<h3>' + S.hero.title + '</h3>'
+      + '<p>' + S.hero.sub + '</p>';
+    // timer
+    var t = el('timer');
+    if(!S.timer){ t.className = 'timer hidden'; }
+    else {
+      var T = S.timer;
+      t.className = 'timer' + (T.green ? ' green' : (T.warn ? ' red' : ''));
+      el('timerTitle').textContent = T.title;
+      el('timerSub').textContent = T.sub || '';
+      var C = 2 * Math.PI * 24; // 150.8
+      var ring = el('ring');
+      if(T.kind === 'grace'){
+        ring.style.visibility = 'hidden';
+      } else {
+        ring.style.visibility = 'visible';
+        var frac = Math.max(0, Math.min(1, T.remain / T.total));
+        el('ringbar').style.strokeDashoffset = String(C * (1 - frac));
+        var numTxt = T.kind === 'mmss' ? (Math.floor(T.remain/60) + ':' + String(T.remain%60).padStart(2,'0')) : String(T.remain);
+        el('ringnum').textContent = numTxt;
+        el('ringnum').style.fontSize = T.kind === 'mmss' ? '13px' : '16px';
+      }
+      el('timerBar').style.width = (T.kind === 'grace' ? 70 : Math.max(2, Math.min(100, T.remain / T.total * 100))) + '%';
+    }
+    // steps
+    var box = el('steps'); box.innerHTML = '';
+    S.steps.forEach(function(cls, i){
+      var row = document.createElement('div');
+      var isDone = cls.indexOf('done') === 0;
+      var isCur = cls.indexOf('cur') === 0;
+      var tone = cls.indexOf('green') > 0 ? ' green' : (cls.indexOf('red') > 0 ? ' red' : (cls.indexOf('amber') > 0 ? ' amber' : ''));
+      row.className = 'step ' + (isDone ? 'done' : '') + (isCur ? ' cur' + tone : '');
+      var mark = isDone ? '✓' : (isCur ? (tone === ' red' ? '!' : String(i + 1)) : String(i + 1));
+      var tag = isDone ? '已完成' : (isCur ? ({green:'当前 · 可操作', red:'未就绪', amber:'等待恢复'}[tone.trim()] || '当前步骤') : '未开始');
+      row.innerHTML = '<div class="dot">' + mark + '</div>'
+        + '<div class="txt"><b>' + STEP_TITLES[i] + '</b><span>' + (S.stepsSub && S.stepsSub[i] ? S.stepsSub[i] : '') + '</span></div>'
+        + '<div class="tag">' + tag + '</div>';
+      box.appendChild(row);
+    });
+    // tel
+    var tel = el('tel'); tel.innerHTML = '';
+    S.tel.forEach(function(pair){
+      var c = document.createElement('div');
+      var v = String(pair[1]);
+      c.className = 'cell' + (/失败 [1-9]|未就绪|条件失效/.test(v) ? ' warn' : (/就绪|注入中|全部关闭|完成/.test(v) ? ' ok' : ''));
+      c.innerHTML = '<i>' + pair[0] + '</i><b>' + v + '</b>';
+      tel.appendChild(c);
+    });
+  }
+  var m = (location.hash || '').replace('#', '');
+  render(STATES[m] ? m : 's3');
+})();
+</script>
+</body>
+</html>

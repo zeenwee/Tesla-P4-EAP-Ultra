@@ -1,0 +1,435 @@
+P4-3CAN-ETH-WIFI-V2.0 一键刷机测试包（2026-12-30 重打包）
+
+固件版本：P4-3CAN-ETH-WIFI-V2.0
+构建号  ：B20261230_100238_814_4c29cc1e6168-rev3-c5（firmware\rev3-c5）
+          B20261230_100418_100_4c29cc1e6168-rev3（firmware\rev3）
+适用硬件：Waveshare ESP32-P4-ETH-M（以太网板，32MB Flash）、ESP32-P4-WIFI6-DB（板载 ESP32-C5 无线板，32MB Flash）、
+          ESP32-P4 无线板（板载 ESP32-C6，16MB Flash；firmware\rev3 专用），均为 ESP32-P4 rev3.x。
+固件特性：两份固件并列，刷机时按板型选目录：
+          · firmware\rev3-c5 → ETH-M 有线板 / WIFI6-DB（C5）无线板（32MB Flash；ESP-Hosted 期望 C5，不能用于 C6 板）
+          · firmware\rev3    → C6 无线板（板载 ESP32-C6，16MB Flash；原厂 ESP-Hosted，期望 C6，不能用于 C5 板）
+          开机自动识别板型（ETH-M / WIFI），无需选板型；同一份 app.bin 只能链接一种协处理器校验，
+          故 C5 与 C6 无线板必须分别刷对应固件。
+rev3-c5 app    sha256: 7cc0a9f8355f6490b0c1bf4c8946be9dabf664474eece491e479fef20be13cfa
+rev3-c5 merged sha256: dd5f67fb8d8e2cd7e4a4c050828273a48a8144b993e1c04f032e014bd028ed00
+rev3    app    sha256: 08496a83526577a3587694b637d68978e45669a28ed5b35c27364fd500fbf76f
+rev3    merged sha256: b43a107176f9481923607fb1d507e96f94ce9af4b86e64606d4d15cc0beeb465
+
+
+【一键刷机（推荐）】
+  1. 装好 CH343 串口驱动，USB 接好开发板（设备管理器出现 COMx）。
+  2. 双击包根目录「一键刷机.bat」→ 按屏幕菜单选择要刷的板子（默认 1=C5；选错会提示重新输入）：
+     · 1) C5 无线板   → firmware\rev3-c5\merged.bin（ESP32-P4-WIFI6-DB，板载 ESP32-C5，32MB Flash）
+     · 2) C6 无线板   → firmware\rev3\merged.bin（板载 ESP32-C6，16MB Flash）
+     · 3) ETH-M 有线板 → firmware\rev3-c5\merged.bin（RJ45 网口，32MB Flash；rev3-c5 同样支持 ETH-M 有线板）
+     · 自动枚举串口并探测 ESP32-P4（不用手填 COM 口）
+     · 自动整片刷入到 0x0（C5/ETH 32MB、C6 16MB，约 1~3 分钟，会清空 NVS）
+     · 发现多块 ESP32-P4 时会列出让你选；连不上时会提示按 BOOT+RESET 进下载模式
+     · 也可带参数跳过菜单：一键刷机.bat c5 / 一键刷机.bat c6 / 一键刷机.bat eth
+       （或 一键刷机.bat -Variant c6、-Port COM7）
+     · C5 与 C6 无线板必须各刷对应变体：刷错会报 Identified slave != Expected 并重启
+  3. 命令行（可选）：
+     powershell -NoProfile -ExecutionPolicy Bypass -File tools\flash_auto.ps1 -DetectOnly   （只检测串口/芯片）
+     powershell -NoProfile -ExecutionPolicy Bypass -File tools\flash_auto.ps1 -Variant c5    （自动检测并刷写 rev3-c5，C5 无线板）
+     powershell -NoProfile -ExecutionPolicy Bypass -File tools\flash_auto.ps1 -Variant c6    （自动检测并刷写 rev3，C6 无线板）
+     powershell -NoProfile -ExecutionPolicy Bypass -File tools\flash_auto.ps1 -Variant eth   （自动检测并刷写 rev3-c5，ETH-M 有线板）
+     python tools\flash.py --port COM7 --variant rev3-c5                                     （手动指定串口，C5）
+     python tools\flash.py --port COM7 --variant rev3                                        （手动指定串口，C6）
+     python tools\flash.py --port COM7 --variant eth                                         （手动指定串口，ETH-M = rev3-c5）
+
+【刷后进入】
+  · 无线板（ESP32-P4-WIFI6-DB / 板载 C5 或 C6）：连热点 JIANG-P4-3can（默认密码 12345678；
+    首次启动可能先短暂看到模块默认热点 ESP_xxxx，等它变成 JIANG-P4-3can 再连），
+    浏览器打开 http://192.168.4.1/
+  · 有线板（ESP32-P4-ETH-M）：打开 http://192.168.77.1/ 或串口日志里的 DHCP IP
+  · 首次启动（NVS 已清空）：在网页选择车型（Model Y Legacy），选完自动重启
+  · 选完车型后 CAN 默认引脚（固件按板型自动切换）：
+      - WIFI-C5 无线板：BODY TX2/RX20  CHASSIS TX3/RX21  PARTY(CAN3) TX4/RX22（2026-12-27 起与 ETH-M 统一）
+      - WIFI-C6 无线板：BODY TX2/RX20  CHASSIS TX3/RX21  PARTY(CAN3) TX4/RX22（2026-12-27 起与 ETH-M 统一）
+      - ETH-M 有线板  ：BODY TX2/RX20  CHASSIS TX3/RX21  PARTY(CAN3) TX4/RX22
+
+【手机 App：蓝牙控制（无需热点，2026-12-27 新增）】
+  · 安装包：Android\P4-3CAN-BLE控制-Android-v1.0.apk（Android 8.0+；手机需允许“安装未知应用”）。
+  · 用法：打开 App → 点右下角「连接蓝牙」→ 允许「附近设备」权限 → 首次在系统弹窗点「配对」→
+    自动扫描并连接 JIANG-P4-3can → 连上后页面自动刷新，全部功能与热点网页一致（固件 OTA 上传除外）。
+  · 蓝牙控制页.html（电脑 Chrome/Edge 或 iPhone Bluefy 用）功能相同；App 只是把蓝牙换成了原生 BLE 实现。
+  · 折叠屏（内屏/外屏切换、分屏）不重建页面、不断开蓝牙连接。
+
+【Wi-Fi 自动关闭与蓝牙接口（V2.0 新增）】
+  · 热点默认 JIANG-P4-3can / 密码 12345678；面板「设置→Wi-Fi」可改名称/密码，「恢复默认」回到 JIANG-P4-3can。
+  · 上电自动关热点：默认上电 10 分钟后自动关闭 Wi-Fi 热点/中继（0 = 不自动关，最大 1440 分钟），
+    面板设置页可改，或 POST /api/wifi/ap/autooff?minutes=N；到点后热点关闭但 BLE 仍在线，
+    断电/重启后热点恢复。GET /api/wifi/status 可查 autoOffMin / autoOffRemainMs。
+  · 蓝牙接口（BLE，无线板）：广播名 JIANG-P4-3can，NUS 风格 UUID
+    Service 6E400001-B5A3-F393-E0A9-E50E24DCCA9E / RX 6E400002-…（写，需加密）/ TX 6E400003-…（Notify）。
+    配对：Just Works + LE Secure Connections + 绑定（NVS 持久化），连上后设备会主动请求配对。
+    协议：写 RX 一行 JSON {"id":1,"method":"GET","path":"/api/system/stats"}（\n 结尾；也支持 "GET /api/..."），
+    TX 通知回 {"id":1,"ok":true,"status":200,"body":{…}}（大响应分片，拼到换行）；只允许 /api/ 路径。
+    状态 GET /api/ble/status，清除绑定 POST /api/ble/forget（可用手机 nRF Connect 先验证）。
+
+【CAN3 发送测试（固件自带接口）】
+  前提：CAN3 接好收发器，且总线上有能回 ACK 的对端（车上 Party CAN，或 USB-CAN-A 正常模式 500kbps 且先发一帧）；
+        看 /api/system/stats 的 can3RxCount 增长后再测（未收到帧时返回 409 can-not-ready 属正常）。
+  1) 电脑连上板子网络后：python tools\can3_tx_test.py          （默认 http://192.168.4.1；可传地址如 http://192.168.77.1）
+     或：POST http://<板IP>/api/system/can3-tx-test?count=1
+  2) 判读：
+     result=OK 且 busOffDelta=0          → CAN3 发送正常（对端 ACK）
+     result=BUS_OFF 且 busOffDelta=1     → 发送失败/无人 ACK：查 TX 线（GPIO26→模块 CAN TX）、
+                                           模块 RS（须 <1.2V，待机会只收不发）、供电/共地、对端 ACK/终端/波特率
+     TX_REJECTED / 409 can-not-ready     → 总线未 ready 或 CAN3 未收到过帧 / 维护或 USB 被动模式
+  3) CAN3 发送白名单已整体删除（2026-12-25，CAN3 硬件已修复）：标准拓扑 CAN3(PARTY) 任何 ID 都直接发，不再拦截、
+     不做 bus-off 降级等附加条件；/api/away-park/stats 的 partyTx* 字段已移除。测试接口 id 也不再限制 0x370。
+
+【本版修订（V2.0）】
+  · 固件版本串 / 界面顶部改为 P4-3CAN-ETH-WIFI-V2.0（GET /api/system/build 可查 fwVersion/buildId）。
+  · 一键刷机重做：旧版 bat 在 cmd 下因 UTF-8 中文 + chcp 65001 解析异常（'c5'、'输入' 被当成命令）；
+    新版「一键刷机.bat」是纯 ASCII 包装器，全部逻辑/中文提示在 tools\flash_auto.ps1（UTF-8 BOM，兼容 Windows PowerShell 5.1/7）：
+      - 自动枚举串口（优先 CH343/CH340/CP210/USB-Serial）并用 esptool 探测 ESP32-P4，不用手填 COM
+      - 自动选用统一固件（rev3-c5 同时支持 ETH-M 有线与 WIFI6-DB C5 无线板，开机自动识别板型；
+        C6 无线板用 -Variant c6 刷 firmware\rev3，见下文 2026-12-25 段）
+      - 921600 失败自动降级 460800 重试；支持 -DetectOnly 只检测
+  · 合并为 firmware\rev3-c5（ETH-M + WIFI6-DB C5）；2026-12-25 起包内补回 firmware\rev3（ETH-M + C6 无线板），见下文。
+  · 默认热点 SSID 改为 JIANG-P4-3can（密码仍默认 12345678）；面板 Wi-Fi 卡片/恢复默认文案同步。
+  · 新增上电自动关热点（默认 10 分钟，NVS 可配 0~1440 分钟，面板/接口可改；自动关热点时保留 BLE 链路）。
+  · 新增 BLE 接口（广播 JIANG-P4-3can；NUS 服务；Just Works+SC+绑定；JSON 行协议调用现有 /api 接口；状态/清绑定接口）。
+
+【2026-12-22 更新（P0~P3 全量修复）】
+  · P0 防车机重启（最高优先）：车机休眠/唤醒事件（vehicleSleepSeq/vehicleWakeSeq）统一接入 CAN 监督；
+    唤醒时自动调用 eapNrOnVehicleWake() 重新 10 帧/20ms 快速补发缓存 0x331（TLSSC 免重启），
+    /api/eap-norestart/stats 新增 wakePrimeCount/wakePrimeOk/wakePrimeFail。
+  · P1 离车泊入：
+      - 删除上游基线流程 / 逐步手动测试 / 手动开始（接口 /api/away-park/step、/api/away-park/begin 与页面相关控件均已移除）；
+      - 自动 P 档复位：车机自动挂 P 后立即停注入 + 还原原车帧 + 清状态 + 关授权（原因码 13，
+        /api/away-park/stats 新增 autoParkResetCount / simFailStreak），解决泊车后无法挂挡；（授权关闭部分已取消，现保留授权，见 2026-12-25 更新）
+      - 等开门/倒计时阶段条件短时丢失只暂停不再误复位（120s 超时仍复位）；连续注入失败 >=5 次触发失败复位；
+      - party30a 默认开启（0x30A 直发 PARTY）、seat30aAlt 默认关闭；旧 NVS 自动迁移（apParty30aFixV1）；
+        仍保留 CAN3 bus-off 自动降级改路。
+  · P2 召唤解锁（15 米）：三路观察 0x309/0x3DB/0x3DC，按 0x3DB 来源总线（实测 BODY/CAN1）原路回发；
+    /api/summon-range-unlock/config 新增 stockBus / gpsBus / goalBus / stockRx / goalRx。
+  · P3 Wi-Fi / BLE：
+      - 热点随车辆休眠自动关闭、唤醒自动恢复并重新计时（手动关闭不恢复）；
+        /api/wifi/status 新增 sleeping/userOff/apActive/activeSinceMs/wakeRestoreCount/sleepShutdownCount/lastWakeRestoreMs/lastShutdownKind；
+      - BLE 新增栈初始化 20s 超时、未加密 10s 重试/终止、广播 5s 看门狗、配对观测计数；
+        /api/ble/status 新增 stackInitOk/initTimeouts/advStarted/advRestarts/secEncrypted/secPending/secAttempts/secTimeouts/secLastRc。
+
+【2026-12-22 更新（P4 车型自动识别）】
+  · 首配页新增「自动识别车型」卡片：固件只被动收帧判断车型，不发任何诊断请求（不读 VIN）。
+    认得出「标准拓扑+老平台 → 老款 3/Y」「标准拓扑+新平台 → 焕新 3/Y」时自动预选车型，
+    并 6 秒倒计时自动保存并重启（点「改用手选」或手动点任何车型/转向即取消倒计时）。
+    认不出（证据不足 / 接线不是常见接法 / 车没通电）时完全维持原来的手动选择流程。
+    Model Y L 暂无实测指纹表，暂不自动套用，仍需手选。
+  · 新增接口：GET /api/profile/detect、POST /api/profile/detect/start；
+    GET /api/profile/status 新增 autoDetectState/autoClass/autoConfidence/autoGeneration/
+    autoRecommendedProfile/autoRecommendedTurn/autoEligible/autoSaved；
+    POST /api/profile/select?source=auto 只接受与识别结论一致的车型（不一致返回 409）。
+
+【2026-12-24 更新（0x331 休眠期补发门控）】
+  · 排查「锁车休眠后再上车车机连续重启 2 次」：0x339 只有手动「维修模式」按钮会发（RAM 状态、12 s 过期、最多 24 帧），
+    休眠/唤醒路径不发 0x339；唤醒时自动补发的是 0x331。
+  · 修复：车辆休眠/总线静默期间不再补发 0x331（此前 gateParked 5 s 后回落 true，车一睡着就会重新开窗，
+    往睡着的车总线灌最多 40 帧 0x331 / 约 116 s）。
+  · GET /api/eap-norestart/stats 新增 sleeping / busAwake：车睡着时应 sleeping=true、busAwake=false 且 replayOk 不增长；
+    唤醒瞬间 wakePrimeCount 应 +1、wakePrimeOk 应 +10。
+
+【2026-12-24 更新（0x331 极限加固）】
+  · RX 入帧即唤醒 CAN 监督任务（不再等 100 ms 轮询）；唤醒/上电后 60 s 内 10 Hz 连续铺缓存 0x331
+    （/api/eap-norestart/stats 新增 fastSent / fastLeftMs；另新增 sleeping / busAwake）。
+  · 驻车取消 0x331 0.5 s 限流：车每发一帧 0x331 立刻改一帧回发；缓存补发等级跟随「改写权益等级」配置。
+
+【2026-12-24 更新（扭矩 0x370 白名单完全放开 · CAN3 硬件已修复）】
+  · 物理 CAN3(PARTY) 白名单对 NAG 扭矩回显 0x370 完全放行：不再看 NAG 开关/方式，也不做 bus-off 降级；
+    0x370 任何时刻都允许发到 CAN3（其它 ID 仍按原白名单：party30a 的 0x30A、诊断测试窗口 ID）。
+  · 0x370 真正发出去还要过 NAG 自身的条件（enabled、method=0/2、开机 15s、Party 收帧>1000、ho<=1、AP 激活或忽略 AP 状态等）
+    与 TX 链路（非维护模式/非 USB 被动、CAN A ready、epoch 与 freshMask=0x03、三路 online 等）。
+  · 验证：打开 NAG 并选「扭矩回显」或「扭矩+滚轮」，AP 激活且手扶状态 ho<=1 时：
+    /api/nag/stats 的 txOk 增长（此前只来自 tsl9TxOk）、sendError 不涨、lastTxBlock 不再长期 SEND_ERROR；
+    /api/system/stats 的 CAN3 TxAccepted 增长且 BusOffCount 不涨。
+
+【2026-12-25 更新（离车泊入转为正式功能）】
+  · 面板「离车泊入（实验）」→「离车泊入」：入口卡片、独立页标题、授权开关无障碍标签（实验授权→离车泊入授权）、
+    事件提示里的「离车泊入（实验）」同步去掉“实验”字样；页面副标题改为「独立控制页 · 自动泊车流程」。
+  · 功能逻辑/接口/NVS 键/默认值均未改（总开关授权、自动流程、安全提醒保持原样）。
+
+【2026-12-25 更新（离车泊入完成后不再自动取消授权）】
+  · 泊入完成 / 车辆自动挂 P 档触发的「自动 P 档复位」（原因码 13）：仍然立即停注入、还原原车帧、清空会话状态，
+    但不再关闭总开关授权，也不再向 NVS 写 apEnabled=false；条件释放后重新选好车位即可再次自动流程。
+  · 与 parked → DONE 8 秒自动回 IDLE 的授权行为一致；失败复位当时仍会关闭授权（已由下文「离车泊入失败自动复位不再关闭授权」改为同样保留授权）。
+  · 面板：自动 P 复位后总开关保持打开，状态显示「流程已自动复位 — 请重新确认车位」。
+
+【2026-12-25 更新（新增 C6 无线板固件 rev3 · 三块板兼容）】
+  · 新增 firmware\rev3\（构建号 B20261230_100418_100_4c29cc1e6168-rev3，默认 -HostedSlave c6，链接原厂 ESP-Hosted）：
+    支持 ESP32-P4-ETH-M 有线板与板载 ESP32-C6 的无线板；firmware\rev3-c5 仍支持 ETH-M 与 C5 无线板。
+  · 为什么分两份：核心 3.3.12 的 esp_hosted 预编译库一次只接受一种协处理器——原厂期望 C6（chip id 13），
+    C5 变体用 transport_drv_c5.o 把期望交换为 C5（chip id 23）。c5 固件刷到 C6 板会报
+    「Identified slave [esp32c6] != Expected [esp32c5]」断言重启，反之亦然；单份 app.bin 无法同时兼容 C5+C6。
+  · 选型：无线板看板上协处理器芯片字样，C5 → rev3-c5；C6 → rev3；ETH-M 有线板两份都行。
+    一键刷机：双击「一键刷机.bat」在菜单里选 C5 / C6 / ETH（也可 一键刷机.bat c6）；python tools\flash.py --variant rev3。
+  · CAN3 白名单删除、0x331 门控、NAG 0x370 等 2026-12-24/25 改动两份固件同源，行为一致。
+  · 状态：rev3 变体已编译完成（app 哈希见上）；C6 无线板尚未上板实测，首次刷后请查串口日志
+    「[BOARD] hosted probe OK: target=esp32c6 -> WIFI-C6」、GET /api/system/board 的 board=WIFI-C6、热点与 HTTP 正常。
+
+【2026-12-25 更新（CAN3 发送白名单整体删除 · 不加附加条件）】
+  · 删除 can_party_tx_whitelist_pure.h 与 p4_can.h::p4CanSendFrame 里的标准拓扑 CAN3(PARTY) 发送白名单：
+    任何 ID、任何拓扑（含标准拓扑/YL）往 CAN3 发帧都直接进 twai_transmit_v2，不再拦截、不再判 0x30A/0x370/测试窗口；
+  · 同时删除 0x30A 的 CAN3 bus-off 探测与自动降级（awayParkParty30aDegraded/ProbeArm）；party30a 开关只保留
+    “0x30A 是否直发回来源总线（PARTY）”这一个功能开关本身，seat30aAlt 改路不变；
+  · 诊断接口 POST /api/system/can3-tx-test：不再需要临时放行 ID，也不再拒绝 id=0x370（仍保留 409 前置检查与
+    发帧途中 bus-off 立即中止）；
+  · 字段清理：/api/away-park/stats 删除 party30aDegraded / partyTxBlocked / partyTxLastId / partyTxLastDlc / partyTxLastMs；
+    /api/system/can3-tx-test 状态删除 testActive / testId / whitelistAllow30a / partyTxBlocked / partyTxLastId / partyTxLastDlc，
+    结果删除 partyBlockedBefore / partyBlockedAfter；
+  · 宿主测试：runtime 812/0、CAN guards 23/0（守卫改为断言白名单已删除、p4CanSendFrame 无 CAN3 分支、无 party30a 探测/降级）、
+    awaypark 195/0、blackbox 122/0、vehicle-detect 45/0、replay 159/0、面板 25 状态 0 失败、设置 9 项 0 失败。
+
+【2026-12-25 更新（离车泊入失败自动复位不再关闭授权 · 所有自动复位保留授权）】
+  · 失败自动复位（120 秒超时 5、原车 0x293 断流 6、发送停滞 7、条件失效 12、ARMED 30 秒超时、等待/倒计时连续注入失败 ≥5 次）：
+    仍然立即停注入、还原原车帧、清空会话状态并回到 IDLE（原因码保留），但不再关闭总开关授权、不再向 NVS 写 apEnabled=false；
+    只置 needRearm，等条件释放或点「已选好车位」重新确认车位后即可再次自动触发。
+  · 只有用户手动关「离车泊入」总开关才会关闭授权并持久化（apEnabled=false）。
+  · 面板文案同步：去掉「失败后关闭授权 / 需重新授权」提示；自动流程说明第 6 条改为「保留总开关授权，条件释放或点已选好车位后即可再来」。
+  · 测试：runtime 851/0（+14 条断言，覆盖发送停滞 7、会话超时 5、条件失效 12、ARMED 超时、BEGIN 超时等失败复位后
+    enabled/simulationEnabled 保持、needRearm 置位、不落盘，重新确认车位/手动开始可再次触发；仅手动关开关才关闭授权）。
+
+【2026-12-25 更新（一键刷机 BAT 兼容 C5 / C6 / ETH 三选一）】
+  · 「一键刷机.bat」双击后菜单选择板型：1=C5 无线板（firmware\rev3-c5）、2=C6 无线板（firmware\rev3）、3=ETH-M 有线板（firmware\rev3）；
+    也支持命令行参数「一键刷机.bat c5|c6|eth」或「-Variant c6|-Port COMx」。
+  · ETH-M 有线板与 C5/C6 固件通用（开机自动按 PHY 识别板型，无协处理器校验冲突），菜单里固定使用 rev3（原厂 ESP-Hosted 版）；
+    C5 与 C6 无线板必须各刷对应变体（刷错会报 Identified slave != Expected 并重启）。
+  · tools\flash.py 同步支持 --variant eth（= rev3）；刷机成功后提示热点改为 JIANG-P4-3can。
+
+【2026-12-25 更新（引脚保存校验：面板实时提示 + 固件分项报错）】
+  · 设置页引脚编辑：重复引脚实时红字提示（点名重复的两路 TX/RX），保存前拦截不允许提交；
+    允许引脚范围按识别板型动态显示（/api/system/can-gpio 的 allowedPins），「恢复默认」不再硬编码 C6 默认值。
+  · 固件 POST /api/system/can-gpio：明确区分「超范围 / 引脚重复（指出具体哪两路）/ 本板型不可用（被 USB/以太网/SDIO 占用）」
+    并逐项返回，不再笼统报错。
+  · 宿主测试新增 tools/host_tests/check_pins.cjs（26 项，已接入 run_host_tests.ps1）。
+
+【2026-12-26 更新（离车泊入全关后倒计时可自定义 3–60 秒 · 默认 20 秒）】
+  · 面板「离车泊入」页新增「全关后倒计时」滑条（3–60 秒，默认 20 秒），拖动松手即保存，下次全关后进入倒计时生效；
+  · 接口 POST /api/away-park/config?countdownSec=N（3–60 秒，超范围/非数字返回 400，不改配置；保存失败 503）；
+    GET /api/away-park/stats 新增 countdownSec / countdownMs / countdownMinSec / countdownMaxSec；
+  · 配置存 NVS features/apCdSec，重启与 OTA 小包升级后保留；页面倒计时文案/圆环按配置秒数动态显示；
+  · 宿主测试：runtime 905/0（+54）、awaypark 205/0（+10）、面板 28 状态（+2）。
+  · C5 单独出过 Wi-Fi OTA 小包：P4-3CAN-OTA-C5-B20261226_151600_082_b7358f1a34cb.bin（构建 B20261226_151600_082_b7358f1a34cb-rev3-c5，1,631,632 B，
+    SHA-256 8cab62d38ed09b86bd8a0043f35c06f9db0b70e7683d1312493ad4c406755e78，只刷程序区保留 NVS，仅适用于 WIFI-C5 无线板）。
+
+【2026-12-27 更新（0x331 唤醒补发对齐上游 · 修复 TLSSC 状态 JSON）】
+  · 0x331 补发与逐帧读改回发只要求 CAN B（VH）新鲜（旧版 canTxTwaiTransmit 要求 CAN A+CAN B 都新鲜，唤醒早期 CAN A
+    还没帧时整段快补/回发会被判闸门未开拒发，对齐上游 No-Reboot 的「屏障只要求 CAN B」）；
+  · 车自己在发 0x331 时，只有上一帧读改回发确实成功才让位（tlsscRestoreLastEchoOk），回发被挡掉时由 10 Hz 快铺继续补；
+  · 新增独立「总线静默→恢复」唤醒边沿（eapNrBusSlept），与监督任务唤醒边沿 1.5 s 去重（eapNrLastWakeMs）；
+  · 修复 /api/eap-norestart/stats 返回 JSON 引号错位（busAwake 后多一个引号，面板 TLSSC 卡片解析为 null 不显示），新增 echoOk 字段；
+  · 宿主测试全过（guards 23/0、awaypark 205/0、blackbox 122/0、vehicle-detect 45/0、runtime 905/0、replay 159/0、面板 28 状态、设置 9 项、引脚 26 项）；
+  · 仅编 C5：B20261226_185021_600_4273285ec990-rev3-c5（app 1,631,824 B，SHA-256 adaf5b97b9c922ba35218c7130952f8dedf2d8534a49fdb49b356a974b074c1d）；
+    C5 OTA 小包 release\P4-3CAN-OTA-C5-B20261226_185021_600_4273285ec990\P4-3CAN-OTA-C5-B20261226_185021_600_4273285ec990.bin。
+  · 实车仍未验证：休眠→再上车后看 /api/eap-norestart/stats（wakePrimeCount/wakePrimeOk/fastSent/echoOk/replayFail/sleeping/busAwake）。
+
+【2026-12-27 更新（0x331 冷启动抢跑：USB 供电每次上车提前补发首帧）】
+  · 车内 USB 口休眠断电 → 每次上车板子与车机 MCU 同时冷启动；旧版第一帧 0x331 要等十几段 NVS 配置加载 +
+    三路 CAN 安装全部跑完才发，晚于车机第一轮读 DAS 配置 → 第一轮落空锁存 → 每次上车多重启一轮（表现为重启 2 次）；
+  · 新增冷启动抢跑 eapNrEarlyColdBootPrime()：配置加载之前只读必要几个 NVS 键（features 车型禁用/抗重启、缓存 0x331 帧），
+    先装 CAN B（底盘）并立即补发缓存 0x331（仍 10 帧 / 20 ms）；条件不满足（USB 被动模式、配置关闭、缓存无效、车型不支持）
+    时直接跳过，由 setup 原有 eapNrLoad()/featureCfgLoad()/eapNrBootPrime() 兜底；
+  · 三路 CAN 安装循环改为「已提前装好则按在线状态判定」，不会因重复安装返回失败触发 restartP4CanSafely() 重启循环；
+  · GET /api/system/boot-capture.csv 新增事件行 EAP_NR_0x331_PRIME（首帧缓存 0x331 实际发出时刻，毫秒）；
+  · 宿主测试全过（guards 23/0、awaypark 205/0、blackbox 122/0、vehicle-detect 45/0、runtime 905/0、replay 159/0、面板 28 状态、设置 9 项、引脚 26 项）；
+  · 仅编 C5：B20261226_191131_517_7fff29b7b92a-rev3-c5（app 1,632,576 B，SHA-256 240ac48a2986e6640eae4c7a6fb9ea972ebc3503c719f9066711847db0bb2b8c）；
+    C5 OTA 小包 release\P4-3CAN-OTA-C5-B20261226_191131_517_7fff29b7b92a\P4-3CAN-OTA-C5-B20261226_191131_517_7fff29b7b92a.bin。
+  · 实车仍未验证：刷入后上车看 /api/system/boot-capture.csv 的 EAP_NR_0x331_PRIME 时刻与车机重启次数是否降到 1 次或 0 次。
+
+【2026-12-27 更新（蓝牙独立于热点 · 热点失败后台重试 · 蓝牙控制页）】
+  · 修复「WiFi 热点起不来时网页和蓝牙一起不可用」：旧逻辑 webTask 先死等热点成功才注册路由，
+    热点失败则网页和蓝牙都永远不启动（只能断电或 USB 重刷）。现在启动流程解耦：
+    webTask 立即注册路由并启动蓝牙；HTTP 服务等热点就绪（AP 已启动）后才 server.begin()（避免网络栈未初始化崩溃）；
+    热点在后台每 5 秒自动重试（仅「从未起过 / 休眠唤醒恢复失败」重试；用户手动关、上电自动关不重试）；
+  · BLE 启动门槛由「热点已成功启动」放宽为「ESP-Hosted 链路已就绪」，热点 8 秒仍未起则直接放行蓝牙
+    （BLE 任务另有 15 秒兜底）；热点挂掉后蓝牙照常可用，
+    蓝牙通道可调用全部 /api/ 接口（状态、车型、各功能开关/参数、WiFi 设置、重启等，固件 OTA 上传除外）；
+  · 新增「蓝牙控制页.html」：与面板同一 UI，所有 /api/ 请求改走 Web Bluetooth（BLE GATT），无需连板子热点；
+    用 Chrome / Edge 打开（安卓 Chrome、电脑 Chrome/Edge 支持 Web Bluetooth；iPhone 需用 Bluefy 等浏览器），
+    点右下角「连接蓝牙」选 JIANG-P4-3can 即可；
+  · 新增 Android App「Android\P4-3CAN-BLE控制-Android-v1.0.apk」：原生 BLE 桥接（Android WebView 不支持
+    Web Bluetooth）+ 内置同一控制页，点「连接蓝牙」自动扫描/配对/连接 JIANG-P4-3can，连上自动刷新；
+    适配折叠屏（内外屏切换不重建页面、不断 BLE）；Android 8.0+；
+  · 新增 tools\ble_api_cli.py（电脑命令行，bleak）：python tools\ble_api_cli.py "GET /api/wifi/status"；
+  · 本完整包同时含 C5（32MB）与 C6（16MB）两个变体（同源 01550d577dfd，2026-12-27）：
+    C5 = B20261227_135830_866_01550d577dfd-rev3-c5（app 1,639,952 B，32MB Flash）；
+    C6 = B20261227_140019_327_01550d577dfd-rev3（app 1,639,840 B，16MB Flash）；
+  · 已知限制：蓝牙控制页 / App 不支持固件 OTA 上传（/update 走 HTTP），升级请用 USB 或热点网页；
+    Android App 已通过 Node 逻辑自测（26/26）与 Android 15 模拟器安装/启动/扫描报错/折叠尺寸切换验证，
+    真机（小米等）BLE 真实配对/MTU/重连尚未实测。
+
+【2026-12-26 更新（FSD 可视化 · 0x3FD 回显改写 · 默认关 · 移植自 2can）】
+  · 面板「更多功能 → 智驾核心 → 隐藏 FSD 界面」下方新增「FSD 可视化（0x3FD 回显改写 · 默认关）」开关与子面板：
+    接管状态、策略闸门、mux0/mux2 回显计数、车端原值·数据年龄、注入策略（始终注入 / AP 优先 / 最小注入）、AP 期间暂停、Lane Graph（收帧·成/败）。
+  · 接口：GET /api/lab/fsd/stats；POST /api/lab/fsd/update?field=enable|profile|pauseOnAp|policy|laneGraph&enabled=0|1&value=0|1（profile/policy 可 2）。
+  · 门控：LAB 总开关（labMenuEnabled）+ CAN B 为底盘（activeCanBIsChassis）；两者不满足时开关键 409；默认关。
+  · 帧位：0x3FD 回显改写——mux0 bit46 = UI_enableFullSelfDriving；mux2 profile；mux1 bit45 = UI_showLaneGraph（Lane Graph，不动 FSD 状态机、不挡 AP）。
+  · 注入策略默认「AP 优先」：AP 接管并稳定 1 秒后才改写；「最小注入」只改写接管后 500 ms；接管后被车端 abort 会停手并锁定，
+    关开一次「FSD 可视化」开关或换策略即复位。参数持久化 NVS：features/fsdVisual、fsdPolicy、fsdLaneGraph。
+  · 未验证：0x3FD 在车端的显示效果、AP 优先/最小注入与 abort 锁均未实车验证；对非批准地区启用可能违反 Tesla 服务条款，属用户自担风险，默认关。
+
+【2026-12-27 更新（C6 无线板固件改为 16MB Flash · 32MB 版 C6 不再发布）】
+  · firmware\rev3（C6 无线板，原厂 stock ESP-Hosted）改按 FlashSize=16M + 分区 app3M_fat9M_16MB 编译
+    （app0/app1 各 3MB + 9.9MB FAT + OTA，NVS 20KB 不变）；整片镜像 merged.bin = 16,777,216 B（16MB），适配 C6 板 16MB Flash。
+    旧的 32MB 版 C6 固件（B20261226_224900_483_52a7855dd018-rev3）不再随包发布。
+  · firmware\rev3-c5（ETH-M 有线板 / WIFI6-DB C5 无线板，32MB Flash）不变：FlashSize=32M + app5M_fat24M_32MB，merged.bin = 33,554,432 B（32MB）。
+  · 一键刷机 / flash.py：2) C6 无线板 → firmware\rev3（16MB，刷前校验镜像大小）；3) ETH-M 有线板 → firmware\rev3-c5（32MB）；
+    --variant eth 现指向 rev3-c5；C5 与 C6 无线板仍必须各刷对应变体（esp_hosted 协处理器校验不通用）。
+  · 功能与上一版完全一致（仅改编译 Flash 参数、分区表与刷机脚本）；C6 实板尚未刷写验证。
+  · 本包构建号：C5 = B20261227_135830_866_01550d577dfd-rev3-c5（32MB）；C6 = B20261227_140019_327_01550d577dfd-rev3（16MB）。
+
+【2026-12-27 修复（一键刷机：检测后立即写 flash 报串口忙/不存在）】
+  · 现象：识别到 ESP32-P4（含 C6 16MB）后 write-flash 立即报 "Could not open COM x, the port is busy or doesn't exist"。
+  · 原因：检测用的 esptool flash-id 结束时默认 hard_reset，ESP32-P4 原生 USB 串口会短暂断开/重新枚举，紧接着打开串口写 flash 正好撞上。
+  · 修复：写前轮询等串口重新出现（最多 15 秒；3 秒内没回来会提示「请重新插拔一次 USB」，脚本继续等）+ 同波特率自动重试（921600 最多 3 次、460800 最多 2 次，间隔 1.5 秒）；
+    去掉 921600 失败后立即重跑 flash-id（会再次复位）的分支；失败提示补排查顺序（串口被占用 / 重插 USB / 换口换线 / BOOT+RESET）。
+  · 实板复测（2026-12-27，C6 16MB / COM3）：刷写成功；第一次写 flash 时板子掉线，按提示重插一次 USB 后脚本自动继续写入成功并重启。
+  · 本次仅 tools\flash_auto.ps1 与文档变化，固件二进制同上一版；刷写时请勿用串口监视器占用 COM 口。
+
+【2026-12-27 更新（离车泊入免插安全带 · 安全带保持 seatHold · 实车反馈后改为默认关，见下）】
+  · 解决「离车泊入必须把安全带插在背后，不然开门那一瞬间就挂 P 档」：注入期间新增安全带保持服务，不再只等原车帧 1:1 回发——
+      - 0x30A 每 25 ms 用连续 +1 计数器补发「座位占位 + 安全带带扣=1」（byte0 → 0x09，校验重算），与 1:1 回发共用同一条计数器序列；补发失败不计 failStreak（避免高频下误触原因码 7 自动复位）；
+      - 0x3C2 mux0（BODY/CHASSIS）每 100 ms 用 3 秒内新鲜的原车 mux0 模板补发改写帧（byte6 低 4 位 → 0x0A）；0x3C2 byte0 bit4 未改；
+  · 新开关 seatHold（NVS features/apSeatHold，当时默认开；实车反馈后默认改关，见下「2026-12-27 修复」段）：
+      POST /api/away-park/config?seatHold=0  关闭（回到旧行为：只收到原车帧才 1:1 回发）
+      POST /api/away-park/config?seatHold=1  恢复（默认）
+    GET /api/away-park/stats 新增 seatHold / seatHold30aTx / seatHold3c2Tx；
+  · 本包构建号：C5 = B20261227_135830_866_01550d577dfd-rev3-c5（app 1,639,952 B，32MB Flash）；
+                 C6 = B20261227_140019_327_01550d577dfd-rev3（app 1,639,840 B，16MB Flash）；同源 01550d577dfd。
+  · 宿主测试全过（runtime 916/0、awaypark 纯逻辑 214/0、CAN guards 23/0、blackbox 122/0、vehicle-detect 45/0、
+    fsd 46/0、replay 159/0、面板 28 状态、设置 9 项、引脚 26 项）；**实车尚未验证**：
+    刷后不插安全带做离车泊入，看 /api/away-park/stats 的 seatHold30aTx（约 40/秒）、seatHold3c2Tx（约 10/秒）在增长；
+    若仍挂 P，再把 stats 与 /api/system/stats 的 CAN3 TxAccepted / BusOffCount 发回来排查。
+
+【2026-12-27 更新（三块板 CAN 出厂默认引脚统一为 2/20 3/21 4/22）】
+  · can_gpio.h 的 p4CanGpioDefaultsPure() 改为三块板同一组出厂默认引脚：车身 TX2/RX20、底盘 TX3/RX21、扩展 PARTY TX4/RX22；
+    原先 C6 无线板默认 20/21、22/23、26/27，C5 无线板默认 4/5、2/3、26/27，现均与 ETH-M 相同；
+  · 只改出厂默认：NVS p4gpio/map 里已保存过的引脚映射仍优先（整片刷 merged.bin 清空 NVS 后生效，或在面板「设置 → CAN 引脚」点「恢复默认引脚」把新 defaults 存进 NVS 后重启）；
+  · 允许引脚范围不变（Wi-Fi 板仍排除 SDIO 14–19、54，C6 另排除 BOOT 6，USB 24/25；新默认 6 个脚在两块无线板上均合法）；
+  · 固件随本包重编：C5 = B20261227_135830_866_01550d577dfd-rev3-c5、C6 = B20261227_140019_327_01550d577dfd-rev3（同源 01550d577dfd）；
+    宿主测试全过（runtime 916/0、awaypark 纯逻辑 214/0、guards 23/0、blackbox 122/0、vehicle-detect 45/0、fsd 46/0、replay 159/0、面板 28 状态、设置 9 项、引脚 26 项）；
+  · 未实车验证：刷后 GET /api/system/can-gpio 的 active 应为 tx 2/3/4、rx 20/21/22。
+
+【2026-12-27 修复（离车泊入 seatHold 周期补发导致更差 → 默认改回关闭，行为回到旧版）】
+  · 实车反馈：seatHold（默认开）刷上后离车泊入反而更差——不插安全带一下车立即挂 P，插背后下车也报提醒；
+    与 2026-12-18 原作结论一致：连续/重复帧会被车机判成故障反而挂 P（人一离座，原车占位/带扣位一变，
+    改写帧就不再等原车、改由 25ms/100ms 周期高频重发）。
+  · 修复：awayParkSeatHold 默认值改回 false（NVS features/apSeatHold 缺省也改 false；整片刷后即关闭），
+    默认行为 = 2026-12-27 之前版本：只在收到原车帧时 1:1 改写回发（0x30A 计数器用「原车+1」，与旧版逐字节一致）；
+    seatHold 代码与接口保留：POST /api/away-park/config?seatHold=1 才启用周期补发，?seatHold=0 关闭并落盘；
+    GET /api/away-park/stats 新增字段 seatHold 现在默认 false，seatHold30aTx/seatHold3c2Tx 默认为 0。
+  · 不想重刷旧包也能立刻回到旧行为：POST /api/away-park/config?seatHold=0（会写 NVS apSeatHold=false）。
+  · 宿主测试全过（runtime 916/0：默认关断言 + 打开/关闭两侧行为；其余套件计数同上一版）。
+  · 本包构建号：C5 = B20261227_135830_866_01550d577dfd-rev3-c5（app 1,639,952 B，32MB Flash）；
+                 C6 = B20261227_140019_327_01550d577dfd-rev3（app 1,639,840 B，16MB Flash）；同源 01550d577dfd。
+  · 仍未解决：不插安全带的离车泊入（老问题）还没修好；需要实车数据定位——请提供出错时的
+    GET /api/away-park/stats、GET /api/system/stats、GET /api/system/can-gpio、GET /api/system/board，
+    以及门开时自动抓到的抓包 CSV（网页「抓包」页/接口导出）。
+
+【2026-12-27 追加（只重编 C5 单变体 · 一键刷机加刷前自检：构建号 + SHA-256）】
+  · 本包只含 C5 变体（firmware\rev3-c5，32MB 整片镜像；不含 C6 的 firmware\rev3）：
+      C5 = B20261230_100238_814_4c29cc1e6168-rev3-c5（app 1,639,952 B，SHA-256 7cc0a9f8355f6490b0c1bf4c8946be9dabf664474eece491e479fef20be13cfa，merged SHA-256 dd5f67fb8d8e2cd7e4a4c050828273a48a8144b993e1c04f032e014bd028ed00）；
+      源码哈希 01550d577dfd 与上一版相同 → 固件逻辑等价于上一版（2026-12-27 14:03 的 seatHold 默认关回退包），仅重建时间戳不同；
+      上一版的 C6 变体（B20261227_140019_327_01550d577dfd-rev3）本包未编，需要 C6 固件请用带 firmware\rev3 的完整包。
+  · tools\flash_auto.ps1 一键刷机加固（刷前自检，传错包 / 文件损坏能当场发现）：
+      - 从 merged.bin 读「镜像内嵌构建号」并打印，与包内 build-info.json 比对（不一致给警告）；
+        所选板型与构建号后缀（-rev3-c5 / -rev3）不匹配也给警告；
+      - 按包内 SHA256SUMS.txt 校验 firmware\rev3-c5\merged.bin 的 SHA-256，不匹配直接中止刷写（退出码 1）；
+      - 菜单里选 2（C6 无线板）在本 C5-only 包不再直接退出，改为提示「本包只含 C5 固件」并重新输入；
+      - 删掉重复打印两遍的镜像大小检查块（旧脚本同一条警告会打印两次）；
+      - 刷写完成提示「网页设置页 / GET /api/system/build 的 buildId 应为 B20261230_100238_814_4c29cc1e6168-rev3-c5」，方便核对刷进去的是哪个包。
+  · 一键刷机.bat：机器上有 PowerShell 7（pwsh）时优先用 pwsh，没有则回落 Windows PowerShell 5.1；
+    脚本退出码非 0 时打印 [FAILED] exit code N（旧 bat 失败也只看得到 pause）。
+  · 本轮未改固件源码；全量宿主测试重跑通过（build\_c5only_hosttests.log，计数同上一版：
+    runtime 916/0、awaypark 纯逻辑 214/0、CAN guards 23/0、blackbox 122/0、vehicle-detect 45/0、fsd 46/0、
+    replay 83+29+47/0、面板 28 状态、设置 9 项、引脚 26 项）。
+  · 一键刷机脚本实跑自检（未接板，走 -DetectOnly 路径）：打印「镜像内嵌构建号」+「固件 SHA-256 校验通过」，
+    随后在「没有发现 ESP32-P4」处按预期提示退出（不写 flash）。
+
+【2026-12-27 追加（默认值调整：Wi-Fi 热点常开 / 蓝牙开 / 离车泊入开 / 方向盘确认键开=上滑；增强辅助原本就默认开）】
+  · 用户要求把以下默认值改掉（整片刷清 NVS 后即生效；之后在面板手动改过会写 NVS，以 NVS 为准）：
+      - Wi-Fi 上电自动关热点：默认 10 分钟 → 默认 0（一直开、不自动关；NVS wifiap/autooff 缺失时用 0）；
+      - 蓝牙功能：默认关 → 默认开（NVS s3xy/bt 缺失时用开；设置页「蓝牙功能」开关默认亮）；
+      - 增强辅助：本来源码就是默认开（bannedCar = 当前车型支持则开、tlsscRestoreEnabled 静态默认开；Model Y Legacy 支持），本次未改代码；
+      - 离车泊入：默认关 → 默认开（awayParkEnabled / awayParkSimulationEnabled 默认 true，授权常开；NVS apEnabled 有值仍优先）；
+      - 方向盘确认键：默认关 + 左键 → 默认开 + 来源=上滑（awayParkSwcEnabled=true、awayParkSwcSource=3；NVS apSwcEn/apSwcSrc 有值仍优先）；
+  · 面板文案同步：Wi-Fi「上电后自动关热点」提示改为「默认 0（不自动关）」、输入框默认值 0；「蓝牙功能」提示改为「默认开」。
+  · seatHold 仍保持默认关（安全带周期补发不开启）；离车泊入其它逻辑未改。
+  · 整片刷后 NVS 为空，首启仍是选车型页面（选 Model Y Legacy，选完自动重启）；重启后这些默认值即生效，
+    可在面板/接口核对：GET /api/wifi/status 的 autoOffMin=0；GET /api/s3xy/stats 的 bluetoothEnabled=true；
+    GET /api/features/status 的 banned=true、tlsscRestore=true、s3xy=true；GET /api/away-park/stats 的 enabled=true、swcEnabled=true、swcSource=3、seatHold=false。
+  · 只编 C5：C5 = B20261230_100238_814_4c29cc1e6168-rev3-c5（app 1,639,808 B，SHA-256 7cc0a9f8355f6490b0c1bf4c8946be9dabf664474eece491e479fef20be13cfa，merged SHA-256 dd5f67fb8d8e2cd7e4a4c050828273a48a8144b993e1c04f032e014bd028ed00），源码哈希 d3f216a0e4b5；
+    全量宿主测试全过（build\_defaults_hosttests.log，计数同上一版：runtime 916/0、awaypark 纯逻辑 214/0、CAN guards 23/0、blackbox 122/0、
+    vehicle-detect 45/0、fsd 46/0、replay 83+29+47/0、面板 28 状态、设置 9 项、引脚 26 项）。
+  · 本轮未做实车验证。
+
+【2026-12-27 追加（默认车型 Model Y Legacy 自动写入 NVS）】
+  · 用户要求「车型默认 model Y 老款，写入 NVS，重新刷一遍」：
+      - 整片刷会清空 NVS，原来首启会停在选车型页面；本机没有 nvs_partition_gen 工具，不能离线生成 NVS 分区镜像，
+        所以改成固件首启自己写：NVS 里没有有效车型时，固件直接把 Model Y Legacy（老款 Y）写进 NVS 并正常启动，不再停选车型页；
+      - 写入内容：v3profile 命名空间下 profile=3（Model Y Legacy）、topology=2（三路标准拓扑）、turn=1（拨杆）、univInit=1、migNotice=1；
+      - 只有写 NVS / 回读失败时才回落到原来的选车型 / SAFE SETUP 模式；
+      - 面板文案同步：车辆配置说明「首次开机 / 重置后默认就是 Model Y Legacy（老款 Y，自动写进配置）」、重置设备提示「默认车型 Model Y Legacy 会自动写回」；
+  · 副作用（已接受）：重置设备（清 NVS）后也会自动回 Model Y Legacy；仍可在面板「设置 → 车辆配置 → 更改车型」修改并重启生效。
+  · 上一版 5 项默认值保持不变（Wi-Fi 自动关=0 一直开、蓝牙开、增强辅助开、离车泊入开、方向盘确认键开=上滑、seatHold 关）。
+  · 核对口径（已实测）：刷后 esptool read_flash 读回板子 nvs 分区（0x9000/0x5000，build\_mydef_nvs.bin）解析到 v3profile 命名空间下
+    profile=3、topology=2、turn=1、univInit=1（migNotice 首写 1、读后置 0）——整片刷清空 NVS 后只能来自固件首启写入；
+    也可在面板/接口看 GET /api/profile/status 的 profileName 为 Model Y Legacy（不用先选车型）；
+    注意本构建 P4CAN_SERIAL_DIAGNOSTICS=0（USB CDC 专用于 logger 协议），P4CAN_SERIAL_PRINTLN 是空操作，串口看不到这句打印。
+  · 只编 C5：C5 = B20261230_100238_814_4c29cc1e6168-rev3-c5（app 1,639,952 B，SHA-256 7cc0a9f8355f6490b0c1bf4c8946be9dabf664474eece491e479fef20be13cfa，merged SHA-256 dd5f67fb8d8e2cd7e4a4c050828273a48a8144b993e1c04f032e014bd028ed00），源码哈希 8fd6fe0ad8c4；
+  · 本轮未做实车验证。
+
+【2026-12-29 追加（C6 16MB 无线板 rev3 用最新源码重编并整片刷入 COM9）】
+  · 用户要求「现在已经插上了 P4C6 16M FLASH 的 3can，请帮我用最新的包刷进去」：
+      - 上一版包是 C5 单变体（只含 firmware\rev3-c5 32MB），不含 C6 要用的 firmware\rev3（16MB）；
+      - 本轮不改任何源码，用当前源码（与 rev3-c5 同源 8fd6fe0ad8c4…）重编 rev3（-SiliconRevision rev3 -HostedSlave c6），包恢复为完整双变体：
+          firmware\rev3-c5 → B20261230_100238_814_4c29cc1e6168-rev3-c5（32MB，C5 无线板 / ETH-M 有线板）
+          firmware\rev3    → B20261230_100418_100_4c29cc1e6168-rev3（16MB，C6 无线板；app 1,639,936 B，SHA-256 08496a83526577a3587694b637d68978e45669a28ed5b35c27364fd500fbf76f，merged SHA-256 b43a107176f9481923607fb1d507e96f94ce9af4b86e64606d4d15cc0beeb465）
+      - 上一节的默认车型 Model Y Legacy（写入 NVS）与 5 项默认值由同一份源码编出，两个变体都有。
+  · 实测整片刷入 COM9（ESP32-P4 rev v3.2 / 16MB Flash / USB VID:PID=303A:0012，日志 build\_c6_flash.log）：
+      Wrote 16,777,216 bytes (992745 compressed) at 0x00000000 in 48.3 seconds → Hash of data verified. → [完成] 固件写入成功并已重启。
+      （首次尝试板子 USB 掉线无串口；重插后脚本自动重试第 3 次成功）
+  · C6 板刷后 USB 口不再枚举（该板走原生 USB 口），本次没做 NVS 回读；接口核对请查 /api/profile/status 的 profileName 与 /api/system/board。
+  · 本轮未实车验证。
+
+【2026-12-30 追加（车辆电源状态机 + 统一发送权限；已按用户指示刷入 COM7 的 C5 板，未实车）】
+  · 新增独立车辆电源状态机（基于 0x2E1 mux1：SLEEP={1,5,6,7}、AWAKE={2,3,4,8..16}、NEUTRAL={0,17}，连续 2 帧确认、20 ms 去重、8 s 窗口），仅 ACTIVE 允许额外发送：
+      冷启动默认禁止发送；进入休眠前撤销许可并尝试清三路 TX 队列；收到普通报文不再视为车辆唤醒。
+  · 发送权限统一放在 p4_can.h 的 p4CanSendFrame / p4CanSendB（twai_transmit_v2 之前），被拦截返回 ESP_ERR_INVALID_STATE；
+      删除冷启动抢跑，开机/唤醒 0x331 补发由 CAN 监督任务在状态机进入 ACTIVE 时触发（首次 bootPrime，之后 OnVehicleWake）。
+  · 新增 GET /api/power/status 诊断接口与黑盒日志 BB_CODE_POWER=12；/api/eap-norestart/stats 新增 powerState / sendPermit。
+      注意本构建 P4CAN_SERIAL_DIAGNOSTICS=0，[PWR] 串口打印为空操作，请用接口 / 黑盒查看。
+  · 离线测试全过：9069 checks / 0 失败（新增车辆电源状态机 T01-T22 + 视频场景回归 7387/0，CAN 结构守卫 117/0，其余基线不变）。
+  · 固件构建（未刷板）：C5 = B20261230_100238_814_4c29cc1e6168-rev3-c5（app 1647680 B，SHA-256 7cc0a9f8355f6490b0c1bf4c8946be9dabf664474eece491e479fef20be13cfa，merged SHA-256 dd5f67fb8d8e2cd7e4a4c050828273a48a8144b993e1c04f032e014bd028ed00）；
+      C6 = B20261230_100418_100_4c29cc1e6168-rev3（app 1647664 B，SHA-256 08496a83526577a3587694b637d68978e45669a28ed5b35c27364fd500fbf76f，merged SHA-256 b43a107176f9481923607fb1d507e96f94ce9af4b86e64606d4d15cc0beeb465）；源码哈希 4c29cc1e6168…。
+  · 已按用户指示用 tools\flash_auto.ps1 -Variant c5 -Port COM7 将 build\local\rev3-c5\...merged.bin 整片刷入 C5 板（日志 build\_power_flash.log：
+      Hash of data verified. / [完成] 固件写入成功并已重启。），整片刷清空 NVS（首启自动写默认车型 Model Y Legacy，未回读 NVS）；
+      本轮（2026-12-30）已用同一份 12-30 源码重打本包：firmware\rev3-c5 与 firmware\rev3 均为 2026-12-30 构建（源码哈希 4c29cc1e6168…）；
+      其中 firmware\rev3-c5 与已刷入 COM7 C5 板的构建一致（B20261230_100238_814_4c29cc1e6168-rev3-c5），C5 板无需重刷（整片刷会清空 NVS）。
+  · 未连实车、未实车验证；0x2E1 字段口径来自工程 DBC（未实车核对）；开机 0x331 补发需等 2 帧 AWAKE 确认；详细说明见 docs\vehicle-power-state-machine-20261230.md。
+
+【已知 / 未验证】
+  · 本构建（2026-12-27 seatHold 默认改关回退 + 无线板默认引脚统一 2/20 3/21 4/22 + C6 16MB Flash + 2026-12-26 FSD 可视化移植 + 2026-12-25 失败复位保留授权 + 引脚保存校验 + CAN3 白名单删除，rev3-c5 / rev3 同源双变体）已通过全量宿主测试
+    （runtime 916/0、CAN guards 23/0、awaypark 纯逻辑 214/0、blackbox 122/0、vehicle-detect 45/0、fsd 策略 46/0、replay 159/0、面板 28 状态、设置 9 项、引脚 26 项），
+    但尚未刷板实测；接上板子后请重点验证：
+      - 默认引脚：刷整片镜像后 GET /api/system/can-gpio 的 active 应为 tx 2/3/4、rx 20/21/22（C5/C6/ETH-M 三块板一致）；
+        若板上 NVS 存过旧引脚，在面板设置页 CAN 引脚卡片点「恢复默认引脚」并重启即回到 2/20 3/21 4/22；
+      - 防重启：车机休眠→唤醒后 /api/eap-norestart/stats 的 wakePrimeCount/wakePrimeOk 增长，车机不重启；
+      - 离车泊入（回退验证）：GET /api/away-park/stats 的 seatHold 应为 false，行为与 2026-12-27 之前能用的版本一致；
+        seatHold30aTx/seatHold3c2Tx 应保持 0（仍不周期灌帧）；如再想试验周期补发可 POST /api/away-park/config?seatHold=1；
+      - 离车泊入：自动挂 P 后 autoParkResetCount 增长、phase=idle、注入停、可挂挡；失败自动复位后 enabled 仍为 true、
+        needRearm=true、/api/away-park/stats 无关闭授权（NVS apEnabled 保持 true），点「已选好车位」后可再次自动触发；
+      - 召唤：/api/summon-range-unlock/config 的 stockBus 为 BODY、txOk 增长且能过 15 米；
+      - 热点：车辆休眠后关闭、唤醒后自动恢复（/api/wifi/status 新增字段可查）；
+      - NAG 扭矩：开启并选「扭矩回显」或「扭矩+滚轮」后，/api/nag/stats 的 txOk 增长、sendError 不涨；
+        CAN3 TxAccepted 增长、BusOffCount 不涨。
+      - 车型自动识别：GET /api/profile/detect 在本车（老款 3/Y）应返回 className=STANDARD_LEGACY、autoEligible=true，
+        首配页自动预选 + 倒计时保存可用；接错线或熄火时不应给出结论。
+  · P4-3CAN-ETH-WIFI-V2.0 基于 rev3-c5：WIFI6-DB(C5) 已验证识别为 WIFI-C5、热点与 HTTP 正常；CAN3 发送硬件已修复（用户确认），本构建起标准拓扑 CAN3 不再有任何发送白名单/附加条件，待板端实测确认 TxAccepted 增长且 BusOff 不涨。
+  · BLE 接口已用 Windows 11 + bleak 实测（新配对/绑定、8 项调用含 6.5KB 大响应与 403/404）；手机端（iPhone/Android 各 BLE 调试 App）的配对弹窗与 MTU 协商行为未逐一实机验证，建议先用 nRF Connect 测一遍。
+  · ETH-M 板 CAN3(PARTY) 发送硬件已修复（此前发一帧即 bus-off），BODY/CHASSIS 正常；本固件 CAN3 白名单已整体删除（任意帧直接发），party30a 默认开且不再有 bus-off 自动降级。
+  · 板载天线为 PCB 天线（C5-MINI-1：Wi-Fi 2.4G 上限 16 dBm / BLE 13 dBm），射频距离受硬件限制；如 NVS lowPower 开启会降到 8.5 dBm。
+  · C6 无线板（firmware\rev3，B20261230_100418_100_4c29cc1e6168-rev3）：2026-12-29 曾把当轮的 12-29 构建整片刷入 COM9（ESP32-P4 rev v3.2 / 16MB Flash）实测成功，
+    Hash of data verified；本包内 firmware\rev3 已按 2026-12-30 源码重编（未再刷 C6 板）；C6 板走原生 USB 口，刷后串口不枚举，接口侧请查 /api/system/board 的 board=WIFI-C6。
+  · 详细改动见包内「双引擎-上游基线流程说明.md」。

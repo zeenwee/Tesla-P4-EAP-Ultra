@@ -1,0 +1,21 @@
+# ---- 编译 / 构建产物 ----
+/build/
+build/
+P4-CAN-Universal-v3.29.3/build/
+tools/host_tests/build/
+android-apk/build/
+android-apk/app/build/
+android-apk/.gradle/
+.idea/
+
+# ---- Python / 工具缓存 ----
+__pycache__/
+*.pyc
+*.pyo
+
+# ---- 本机临时文件 ----
+*.local
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db

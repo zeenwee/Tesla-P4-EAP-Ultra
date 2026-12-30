@@ -1,0 +1,25 @@
+（2026-12-27 注：本文件是上游 C6v3 旧参考参数（32MB）。本工程现行参数以 build.ps1 为准：
+  rev3-c5（ETH-M / WIFI6-DB C5，32MB）→ FlashSize=32M + app5M_fat24M_32MB；
+  rev3 / legacy（C6 无线板，16MB）→ FlashSize=16M + app3M_fat9M_16MB。
+  下方 32MB 参数仅作上游对照，勿直接照抄给 C6 板。）
+================================================
+C6v3 编译参数（Arduino IDE / arduino-cli 通用）
+================================================
+开发板      : ESP32-P4（ChipVariant=postv3）
+Arduino核   : 3.3.12
+Flash       : 32MB
+分区方案    : app5M_fat24M_32MB
+PSRAM       : 启用
+USB模式     : Hardware CDC
+CDC on boot : 启用
+Flash模式   : QIO
+
+FQBN 完整字符串：
+esp32:esp32:esp32p4:ChipVariant=postv3,FlashSize=32M,PartitionScheme=app5M_fat24M_32MB,PSRAM=enabled,USBMode=hwcdc,CDCOnBoot=cdc,FlashMode=qio
+
+对应的 arduino-cli 命令：
+arduino-cli compile --fqbn "esp32:esp32:esp32p4:ChipVariant=postv3,FlashSize=32M,PartitionScheme=app5M_fat24M_32MB,PSRAM=enabled,USBMode=hwcdc,CDCOnBoot=cdc,FlashMode=qio" .
+
+说明：
+- 分区表由上面的 PartitionScheme 决定，不来自源码目录里的 partitions.csv
+- 附带的 partitions.csv / sdkconfig 是从这次实际编译的构建目录里取出来的，仅供核对

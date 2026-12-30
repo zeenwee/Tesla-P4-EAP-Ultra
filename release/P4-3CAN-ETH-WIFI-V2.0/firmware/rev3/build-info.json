@@ -1,0 +1,15 @@
+{
+  "fwVersion": "P4-3CAN-ETH-WIFI-V2.0",
+  "stamp": "B20261230_100418_100_4c29cc1e6168",
+  "buildId": "B20261230_100418_100_4c29cc1e6168-rev3",
+  "startedAt": "2026-12-30T10:04:18.100+08:00",
+  "buildVariant": "rev3",
+  "fqbn": "esp32:esp32:esp32p4:ChipVariant=postv3,FlashSize=16M,PartitionScheme=app3M_fat9M_16MB,PSRAM=enabled,USBMode=hwcdc,CDCOnBoot=cdc,FlashMode=qio,DebugLevel=none",
+  "sourceSha256": "4c29cc1e6168f2c96f750e79ef73f72642bac82cf122536791f8b99024221125",
+  "uiSha256": "dba853ac36457b19f1fee9d9fa826bc34b4f22c61aa4f2a1976d7bc3806279b3",
+  "elfSha256": "f9ffed70cb4d3fed03a98022c329936fcd14ddb590170b5f44615bdc24b7f984",
+  "appSha256": "08496a83526577a3587694b637d68978e45669a28ed5b35c27364fd500fbf76f",
+  "appBytes": 1647664,
+  "mergedSha256": "b43a107176f9481923607fb1d507e96f94ce9af4b86e64606d4d15cc0beeb465",
+  "dashboardBytes": 82228
+}
