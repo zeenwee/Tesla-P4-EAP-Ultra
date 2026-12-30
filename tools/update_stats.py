@@ -169,6 +169,8 @@ def load_history() -> dict:
 
 
 def merge_history(history: dict, views: dict | None, stars: dict | None, star_total: int | None) -> dict:
+    old_views = {d: {"count": int(v.get("count", 0)), "uniques": int(v.get("uniques", 0))} for d, v in (history.get("views") or {}).items()}
+    old_stars = {d: int(n) for d, n in (history.get("star_days") or {}).items()}
     hist = {
         "schema": 1,
         "updated_at": history.get("updated_at", ""),
@@ -187,7 +189,14 @@ def merge_history(history: dict, views: dict | None, stars: dict | None, star_to
     hist["views"] = {d: hist["views"][d] for d in sorted(hist["views"])}
     hist["star_days"] = {d: hist["star_days"][d] for d in sorted(hist["star_days"])}
     if views is not None or stars is not None:
-        hist["updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        data_changed = (
+            hist["views"] != old_views
+            or hist["star_days"] != old_stars
+            or hist["star_total"] != int(history.get("star_total") or 0)
+        )
+        # keep the old timestamp when the numbers did not move, so the daily job only commits real changes
+        if data_changed or not hist["updated_at"]:
+            hist["updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     return hist
 
 
