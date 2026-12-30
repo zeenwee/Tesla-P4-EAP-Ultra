@@ -1,0 +1,44 @@
+﻿JIANG-2CAN · S3-2CAN-V1.0 一键刷机包
+======================================
+
+适用硬件：ESP32-S3-CAN-2CH（双路 CAN：CAN A = XL2515 SPI，CAN B = ESP32-S3 内置 TWAI）
+固件版本：S3-2can-V1.0
+
+一、刷机步骤
+1. 用支持数据传输的 USB-C 线把板子插到电脑（不是只能充电的线）。
+2. 双击本目录下的「一键刷机.bat」。
+3. 脚本会自动：
+   - 枚举串口，优先找 USB 串口（USB 串行设备 / CH340 / CP210 等）；
+   - 逐个探测，识别 ESP32-S3 芯片（不写死 COM 号）；
+   - 找到后整片刷入 firmware\merged.bin（地址 0x0，含引导程序+分区表+APP，16MB）。
+4. 刷写约 30~60 秒，提示「[完成] 固件写入成功并已重启」即可。
+
+二、刷完怎么用
+1. 手机/电脑连热点：JIANG-2CAN（默认密码 12345678）
+2. 浏览器打开：http://192.168.4.1/
+3. 首次启动（整片刷机会清空 NVS）：页面进入选车型向导，选择车型
+   （如 Model Y Legacy）并选好 CAN 接线（本板双路：BODY + CHASSIS），保存后自动重启。
+4. WiFi/功能设置都在网页内完成。
+5. 也可以用安卓手机通过蓝牙控制（不需要连热点）：安装 Android\JIANG-2CAN-BLE控制-Android-v1.0.apk，打开后点右下角「连接蓝牙」，选择 JIANG-2CAN（首次会让系统配对/允许），连上后页面与热点网页功能一致（蓝牙不支持 OTA 升级，升级固件仍用 USB 或热点网页）。
+
+三、常见问题
+- 没找到 ESP32-S3：确认 USB 线能传数据、已装驱动；仍不行则按住板上 BOOT 再点一下 RESET，松开 BOOT 后重试。
+- 多个板子同时插着：脚本会列出序号让你选择；也可命令行指定：
+  powershell -ExecutionPolicy Bypass -File tools\flash_auto.ps1 -Port COM8
+- 只看检测不刷写：双击 bat 后加参数不方便时，可命令行运行：
+  powershell -ExecutionPolicy Bypass -File tools\flash_auto.ps1 -DetectOnly
+- TLSSC 红绿灯/停车标志控制：必须先在 设置→危险区 打开「封禁车辆」+「恢复 TLSSC」才能打开主页 TLSSC；没配齐时开关会被拒绝、固件也不会注入（三件套一起开才正常，单独开会导致车机反复重启）。
+- 本包工具：tools\esptool.exe（v5.3.1，免安装 Python）。
+
+四、包内文件
+  一键刷机.bat             一键入口（自动识别串口与芯片）
+  tools\flash_auto.ps1     自动探测/刷写的 PowerShell 脚本
+  tools\esptool.exe        esptool v5.3.1
+  firmware\merged.bin      整片镜像（刷 0x0，会清空 NVS）
+  firmware\app.bin         仅 APP 分区镜像（可手动刷 0x10000 保留设置）
+  firmware\bootloader.bin  bootloader（0x0，供参考/单独刷写）
+  firmware\partitions.bin  分区表（0x8000）
+  firmware\boot_app0.bin   otadata 初始（0xe000）
+  build-info.json          构建与校验信息
+  Android\JIANG-2CAN-BLE控制-Android-v1.0.apk  安卓蓝牙控制 App（原生 BLE，走同一套 /api）
+  SHA256SUMS.txt           全部文件 SHA-256

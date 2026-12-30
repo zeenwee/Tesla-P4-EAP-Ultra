@@ -1,0 +1,18 @@
+{
+  "fwVersion": "S3-2can-V1.0",
+  "packName": "JIANG-2CAN-S3-2CAN-V1.0",
+  "chip": "ESP32-S3",
+  "fqbn": "esp32:esp32:esp32s3:FlashSize=16M,PartitionScheme=app3M_fat9M_16MB,USBMode=hwcdc,CDCOnBoot=cdc,PSRAM=opi",
+  "flashSize": 16777216,
+  "appBytes": 1993184,
+  "appSha256": "961339edb679bbfcf980f6b76c295da2da03fc297377c1e4d344c903770fa9c3",
+  "mergedSha256": "f3197ddc92a1039218dd0ac056903e2ee343bd534ab3a5495f904dbde28ceccd",
+  "dashboardGzipBytes": 99747,
+  "uiCssGzipBytes": 6319,
+  "defaultApSsid": "JIANG-2CAN",
+  "defaultApPassword": "12345678",
+  "compiledAt": "Dec 27 2026 00:16:48",
+  "bleApi": "JIANG-2CAN / NUS 6E400001 (Android APK in Android/)",
+  "androidApkBytes": 147373,
+  "androidApkSha256": "b3b75774b0acb737d001585bf66cea60f01c6bc8f06a3bf391683b4cfb69d32c"
+}

@@ -1,0 +1,4 @@
+// 2026-12-27：2CAN 蓝牙控制 Android App（原生 BLE 桥接 + 内置控制页 WebView）
+plugins {
+    id 'com.android.application' version '8.13.0' apply false
+}

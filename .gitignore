@@ -1,0 +1,26 @@
+# ---- 编译 / 构建产物 ----
+build_variants/
+Final-Build/
+dist/
+flashing/
+build/
+android-ble/android-src/.gradle/
+android-ble/android-src/build/
+android-ble/android-src/app/build/
+android-ble/android-src/.idea/
+android-ble/android-src/.kotlin/
+.pytest_cache/
+
+# ---- Python / 工具缓存 ----
+__pycache__/
+*.pyc
+*.pyo
+
+# ---- 本机临时文件 ----
+*.log
+*.iml
+*.local
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
