@@ -1,5 +1,16 @@
 # 变更记录
 
+## 尚未发布 · 文档与测试
+
+- 中英文首页分列 .12 双板预发布包和 .14 板 1 构建。查询历史版本时请使用[标签下的清单](https://github.com/zeenwee/waveshare-2plus1can-EAP/blob/v3.30.3-ws2ch.12/dist/manifest.json)。
+- 修正指向仓库外测试脚本的命令。新增 [发行清单检查](../tests/test_release_manifest.py)，核对镜像归属、字节数及 SHA-256。
+- 增加[板卡问题反馈模板](../.github/ISSUE_TEMPLATE/board-report.md)。[#1](https://github.com/zeenwee/waveshare-2plus1can-EAP/issues/1) 待补充板 2 启动信息，[#2](https://github.com/zeenwee/waveshare-2plus1can-EAP/issues/2) 待明确更新需求。本次未变更固件。
+
+## v3.30.3-ws2ch.14 · 2026-12-03 · 板 1 仓库构建
+
+- [源码变更](https://github.com/zeenwee/waveshare-2plus1can-EAP/commit/db771cf) 将面板统一为简体中文，加入 Wi-Fi 开机限时设置。
+- [构建记录](https://github.com/zeenwee/waveshare-2plus1can-EAP/commit/3bdde4f) 对应板 1 的两个中文镜像。该版本没有板 2 的发布件，不能据此判定板 2 的 Wi-Fi 表现。
+
 ## v3.30.3-ws2ch.12（双板三路 CAN）
 
 这一版把「物理控制器 ↔ 逻辑总线」从硬编码改成**拓扑表 + 板级能力集**，

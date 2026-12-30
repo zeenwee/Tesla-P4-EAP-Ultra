@@ -1,18 +1,29 @@
 # waveshare-2+1can-EAP
 
-> Repository: <https://github.com/zeenwee/waveshare-2plus1can-EAP>
-> (GitHub does not allow `+` in repository names and silently rewrites it to `-`,
-> hence `2plus1can` in the URL; the project name itself is still
-> `waveshare-2+1can-EAP`.)
+[简体中文](README.md) · [Changelog](docs/CHANGELOG.md) · [Report a board issue](https://github.com/zeenwee/waveshare-2plus1can-EAP/issues/new?template=board-report.md) · [GPL-3.0](LICENSE.txt)
 
-**Two Waveshare ESP32-S3 boards that cover all three CAN buses of a Tesla Model 3/Y (X179).**
+This project adapts [HalfBilt's single-board firmware](https://github.com/HalfBilt/t2can-waveshare-2ch)
+for bench research on the three CAN buses exposed by the Tesla Model 3/Y X179 connector.
+The original board has two CAN channels. This project adds a second, single-channel board.
+The firmware assigns bus roles according to the controllers present on each board.
+The two boards use different images even when they share a version number.
 
-A single `ESP32-S3-CAN-2CH` has only two CAN channels, while the X179 exposes three bus pairs
-(Party / Body / Chassis). On a regular 3/Y that means **Advanced EAP and torque NAG are physically
-mutually exclusive** — one of them can never be used.
+> **Research use only.** This firmware can affect driver assistance and driver alerts.
+> Keep diagnostics on an isolated bench. The dual-board setup has no documented vehicle validation.
 
-This repo adds a second board (`ESP32-S3-RS485-CAN`) to supply the third channel and removes the
-either/or:
+## Which build am I looking at?
+
+| Version | Where it appears | Hardware covered by the manifest |
+| --- | --- | --- |
+| `v3.30.3-ws2ch.12` | [GitHub pre-release](https://github.com/zeenwee/waveshare-2plus1can-EAP/releases/tag/v3.30.3-ws2ch.12) · [Tagged manifest](https://github.com/zeenwee/waveshare-2plus1can-EAP/blob/v3.30.3-ws2ch.12/dist/manifest.json) | Both boards, English and Chinese, eight files |
+| `v3.30.3-ws2ch.14` | [Repository build](dist/manifest.json) | Board 1 only, Chinese, two files |
+
+**Do not use a Board 1 image on Board 2.** The Wi-Fi startup window in the .14 dashboard
+does not explain a missing hotspot on the .12 build. For [issue #1](https://github.com/zeenwee/waveshare-2plus1can-EAP/issues/1),
+the exact image and startup behavior are still unknown. See [issue #2](https://github.com/zeenwee/waveshare-2plus1can-EAP/issues/2)
+for the update request.
+
+## Board roles
 
 |  | Board 1 | Board 2 |
 |---|---|---|
@@ -23,15 +34,14 @@ either/or:
 | Panel topology | Body + Chassis | Party only |
 | Owns | Advanced EAP, TSL9 NAG, 0x331 no-reboot, TLSSC restore, EU Unlock/Summon R79, ISA suppression, ULC 0x3F8, Body Controls, pedal map 0x334, battery preheat | Torque NAG |
 
-**One source tree, two artifacts.** The same code is compiled with either
-`-DBOARD_WAVESHARE_S3_CAN_2CH` or `-DBOARD_WAVESHARE_S3_RS485_CAN`; both boards report the same
-firmware version.
+The build selects a board at compile time. A file's board identifier and version
+must both match the corresponding manifest.
 
 ---
 
 ## Screen previews
 
-Both current board builds share the Chinese dashboard in `dashboard_source.html`. The screenshots below show earlier versions. The [offline preview](web/demo/dashboard.html) shows the current interface.
+The two build targets share the Chinese dashboard in `dashboard_source.html`. The screenshots below show earlier versions. The [offline preview](web/demo/dashboard.html) shows the current interface.
 
 **Board 2 (ESP32-S3-RS485-CAN), first boot** — the dashboard sees that this board has no CAN A,
 so it offers exactly one legal topology, "Party CAN only", and hides Model Y L / Model S/X, which
@@ -176,12 +186,8 @@ same-named/different-content binary.
 > `HalfBilt/t2can-waveshare-2ch` — `T2CAN_FW_REPO` in `update_check.h` is hard-coded at compile
 > time (guarded by `#ifndef`, so a build flag can override it).
 >
-> - **Measured**: upstream's current `releases/latest` is `v3.30.3-ws2ch.10`, older than this
->   firmware's `v3.30.3-ws2ch.12`, so nothing is offered today. The daily auto-check
->   (off by default) only queries the feed — it never installs on its own.
-> - **Inferred**: once upstream ships a stable `.13` or newer, that button would push a
->   **single-CAN firmware** to a dual-board device, and a single click on "Install update"
->   would install it, losing the PARTY_ONLY topology and the board-capability gating.
+> The upstream feed changes independently. A newer version in that feed may target
+> different hardware. Check this project's tagged manifest before comparing versions.
 >
 > Upgrade the dual-board build with the panel's **Upload an Arduino application .bin**, or with the
 > `FLASH-*.bat` scripts in the package. To point the updater at this repository, define
@@ -229,21 +235,20 @@ See [docs/BUILD.md](docs/BUILD.md).
 
 Each run builds the selected board with the Chinese dashboard. Artifacts go to `Final-Build/` and retain the `ws2ch.zh-CN` or `wsrs485.zh-CN` filename marker.
 
-### Tests
+### Release and dashboard checks
 
-```powershell
-python device_read/run_tests.py .
+Run these from the repository root with Python 3.10+ and Node.js 18+.
+They use local files and simulated dashboard responses. No board or network is required.
+
+```sh
+python tests/test_release_manifest.py -v
+python tests/test_zh_release_language.py -v
+node tests/test_wifi_window_editor.js
 ```
 
-The suite has 205 cases. **On a machine without a C++ compiler** every C++ host case fails with
-`FileNotFoundError` — that is an environment limit, not a code defect, so regressions must be
-judged by **set comparison against the baseline** (this change: baseline 204/46/158 →
-205/47/158, zero new failures).
-
-The new `tests/test_party_only_topology_static.py` parses the **real role table** out of
-`vehicle_profile.h` and evaluates the truth table on top of it, covering the role table, topology
-families, board capability gating, "every Chassis/Body feature is false under PARTY_ONLY", and the
-unchanged behaviour of board 1's three legacy topologies.
+The checks cover image names, sizes, SHA-256 digests, language selection and the Wi-Fi
+window editor. The .12 archive check uses the local Git tag and reports a skip when
+the tag is missing. These tests cannot establish radio behavior or vehicle compatibility.
 
 ---
 
@@ -354,9 +359,9 @@ LAB parameter (AP STATE ID) on the panel, not a topology question.
 
 ---
 
-## Still to be validated on a car
+## Validation limits
 
-The dual-board combination has not been validated on a vehicle. It compiles, and the regression suite
-passes (205 cases, zero new failures), but real-car behaviour still needs checking: wire board 1 to
-13/14 + 9/10 and board 2 to 2/3, then confirm that torque NAG actually works on board 2, that
-Advanced EAP works on board 1, and that NVS settings survive the flash.
+The available checks do not establish that both boards work together on a vehicle.
+In particular, the Board 2 Wi-Fi report still needs a reproducible bench case.
+Please include the exact filename and the outcome of any existing verification step
+in your report. Remove device identifiers and network credentials before posting.

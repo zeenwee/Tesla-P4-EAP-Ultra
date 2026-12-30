@@ -1,8 +1,20 @@
 # waveshare-2+1can-EAP
 
-> 仓库地址：<https://github.com/zeenwee/waveshare-2plus1can-EAP>
-> （GitHub 不允许仓库名里出现 `+`，会被强制改成 `-`，所以 URL 上拼作 `2plus1can`；
-> 项目名本身仍是 `waveshare-2+1can-EAP`。）
+[English](README.en.md) · [变更记录](docs/CHANGELOG.md) · [反馈板卡问题](https://github.com/zeenwee/waveshare-2plus1can-EAP/issues/new?template=board-report.md) · [GPL-3.0](LICENSE.txt)
+
+> **仅供研究与台架验证。** 固件可能影响驾驶辅助及驾驶员提醒。请在脱离车辆的台架上排查问题。双板组合尚无完整的实车验证记录。
+
+## 先确认板型和版本
+
+| 版本 | 来源 | 清单覆盖范围 |
+| --- | --- | --- |
+| `v3.30.3-ws2ch.12` | [GitHub 预发布版](https://github.com/zeenwee/waveshare-2plus1can-EAP/releases/tag/v3.30.3-ws2ch.12) · [对应版本清单](https://github.com/zeenwee/waveshare-2plus1can-EAP/blob/v3.30.3-ws2ch.12/dist/manifest.json) | 板 1 和板 2，中英文共 8 个文件 |
+| `v3.30.3-ws2ch.14` | [仓库构建清单](dist/manifest.json) | 只有板 1 中文版，共 2 个文件 |
+
+**板 2（RS485）不能使用板 1 的镜像。** .14 的 Wi-Fi 开机限时功能不能用来解释 .12 的热点问题。
+如遇到同样的现象，请在 [#1](https://github.com/zeenwee/waveshare-2plus1can-EAP/issues/1) 补充文件名和启动表现。更新需求见 [#2](https://github.com/zeenwee/waveshare-2plus1can-EAP/issues/2)。
+
+## 双板分工
 
 **用两块 Waveshare ESP32-S3 板子，把 Tesla Model 3/Y（X179）的三对 CAN 总线全部接上。**
 
@@ -20,8 +32,7 @@
 | 面板拓扑 | Body + Chassis | Party only |
 | 负责的功能 | Advanced EAP、TSL9 NAG、0x331 补发、TLSSC 恢复、EU Unlock/Summon R79、ISA 抑制、ULC 0x3F8、Body Controls、踏板 0x334、电池预热 | 扭矩 NAG |
 
-**一份源码，两个产物。** 同一份代码用 `-DBOARD_WAVESHARE_S3_CAN_2CH` 或
-`-DBOARD_WAVESHARE_S3_RS485_CAN` 编译，固件版本号两块板相同。
+两块板共用源码，分别构建。核对文件时要同时检查板型与版本号。
 
 ---
 
@@ -164,10 +175,7 @@ X179 的三对总线分工是固定的，而 CAN 通道只有两个：
 > 那个按钮读的是**上游单板仓库** `HalfBilt/t2can-waveshare-2ch` 的 release feed
 > （`update_check.h` 里的 `T2CAN_FW_REPO` 是编译期写死的，`#ifndef` 保护，可由编译参数覆盖）。
 >
-> - **实测**：上游当前 `releases/latest` 是 `v3.30.3-ws2ch.10`，比本固件的 `v3.30.3-ws2ch.12` 旧，
->   所以现在点它不会弹更新。每日自动检查（默认关闭）只查询、**从不自动安装**。
-> - **推断**：上游一旦发布 `.13` 以上的稳定版，这个按钮就会把**单 CAN 固件**推给双板设备，
->   手动点一下「Install update」就会装上去，丢掉 PARTY_ONLY 拓扑与板型门控。
+> 上游版本会独立变化，较新的版本号不能证明板型兼容。请以本仓库相应标签下的清单为准。
 >
 > 双板升级请用网页里的 **Upload an Arduino application .bin**，或包内的 `FLASH-*.bat`。
 > 想让更新器指向本仓库，在编译参数里定义 `T2CAN_FW_REPO="zeenwee/waveshare-2plus1can-EAP"` 即可。
@@ -213,19 +221,18 @@ flashing\FLASH-RS485CAN.bat COM3    # 板 2（自带分区表读取与校验闸�
 
 每次只生成所选板型的中文固件，产物写入 `Final-Build/`。两种板型分别保留 `ws2ch.zh-CN` 和 `wsrs485.zh-CN` 文件名标识。
 
-### 测试
+### 发行清单与面板检查
 
-```powershell
-python device_read/run_tests.py .        # 或等价的仓库测试入口
+在仓库根目录运行以下命令，使用 Python 3.10+ 和 Node.js 18+，无需联网或连接硬件。
+
+```sh
+python tests/test_release_manifest.py -v
+python tests/test_zh_release_language.py -v
+node tests/test_wifi_window_editor.js
 ```
 
-仓库测试套件共 205 个用例。**本机没有 C++ 编译器时**，所有 C++ host 用例会因
-`FileNotFoundError` 失败——这是环境限制，不是代码问题，判定回归必须与基线做
-**集合比对**（本次改动：基线 204/46/158 → 205/47/158，零新增失败）。
-
-新增 `tests/test_party_only_topology_static.py` 直接从 `vehicle_profile.h`
-**解析真实角色表**再算真值表，覆盖角色表、拓扑族、板级能力集门控、
-PARTY_ONLY 下 Chassis/Body 系功能全 false、板 1 老拓扑行为不变。
+检查范围包括镜像名称、大小、SHA-256、语言选择及 Wi-Fi 限时编辑器的模拟交互。
+缺少本地 .12 Git 标签时会跳过对应的归档检查。以上检查无法验证无线信号或车辆兼容性。
 
 ---
 
@@ -323,5 +330,5 @@ spiffs  @ 0x610000 (0x9E0000)  dump @ 0xFF0000 (0x10000)
 
 ## 仍待实物验证
 
-双板组合尚未装车验证。已编译通过、已跑回归（205 项测试，零新增失败），但实车效果仍需实测：
-把板 1 接 13/14 + 9/10、板 2 接 2/3，装好后逐项确认：板 2 的扭矩 NAG 是否真的生效、板 1 的 Advanced EAP 是否正常、NVS 设置是否保留。
+双板组合的实车表现尚未验证。板 2 的 Wi-Fi 问题仍需台架复现。
+反馈时请注明完整文件名和已有的校验结果，公开前请移除设备标识和网络凭证。
