@@ -1,0 +1,46 @@
+T2BLEControl 1.0 (2)  |  Xcode 27.1 (27A9275)  |  iOS Simulator 27.0  |  iPhone 17
+
+Debug iphonesimulator  ** BUILD SUCCEEDED **
+Release iphoneos CODE_SIGNING_ALLOWED=NO  ** BUILD SUCCEEDED **
+
+Project XCTest
+{'result': 'Passed', 'passedTests': 27, 'failedTests': 0, 'skippedTests': 0}
+Test Case '-[T2BLEControlTests.BLEProtocolTests testDisconnectClearsPartialDataPendingAndActiveWrite]' passed (0.005 seconds).
+Test Case '-[T2BLEControlTests.BLEProtocolTests testEightSecondDeadlineFiresWithoutACK]' passed (8.080 seconds).
+Test Case '-[T2BLEControlTests.BLEProtocolTests testGATTErrorReportedOnce]' passed (0.002 seconds).
+Test Case '-[T2BLEControlTests.BLEProtocolTests testIDMatchingOutOfOrderUnknownDuplicateAndInvalidJSON]' passed (0.004 seconds).
+Test Case '-[T2BLEControlTests.BLEProtocolTests testLargeFragmentedResponse]' passed (0.009 seconds).
+Test Case '-[T2BLEControlTests.BLEProtocolTests testNewlinesAndPartialFrames]' passed (0.001 seconds).
+Test Case '-[T2BLEControlTests.BLEProtocolTests testNoOTAOrUnsupportedMethodsOnTheWire]' passed (0.002 seconds).
+Test Case '-[T2BLEControlTests.BLEProtocolTests testOversizedNotificationResyncsAtNextLF]' passed (0.001 seconds).
+Test Case '-[T2BLEControlTests.BLEProtocolTests testPairingRecoveryIsSpecificToBluetoothSecurityErrors]' passed (0.001 seconds).
+Test Case '-[T2BLEControlTests.BLEProtocolTests testPathAndUTF8ByteLimitExcludingLF]' passed (0.001 seconds).
+Test Case '-[T2BLEControlTests.BLEProtocolTests testRequestExpiry]' passed (0.001 seconds).
+Test Case '-[T2BLEControlTests.BLEProtocolTests testScanFiltersAndStrongestRSSI]' passed (0.001 seconds).
+Test Case '-[T2BLEControlTests.BLEProtocolTests testSnapshot]' passed (0.001 seconds).
+Test Case '-[T2BLEControlTests.BLEProtocolTests testTimeoutFailsActiveAndQueuedWritesAndIgnoresLateACK]' passed (0.001 seconds).
+Test Case '-[T2BLEControlTests.BLEProtocolTests testUTF8AcrossEveryByteBoundaryAndEarlyReply]' passed (0.001 seconds).
+Test Case '-[T2BLEControlTests.BLEProtocolTests testWritesAre20BytesAndOneAtATime]' passed (0.007 seconds).
+Test Case '-[T2BLEControlTests.WebBridgeTests testBundledPageAndPassthrough]' passed (0.373 seconds).
+Test Case '-[T2BLEControlTests.WebBridgeTests testCSVBlobReachesNativeShareSheet]' passed (1.614 seconds).
+Test Case '-[T2BLEControlTests.WebBridgeTests testHomeFeaturesPairedTogglesSettingsAndBuildDedup]' passed (1.572 seconds).
+Test Case '-[T2BLEControlTests.WebBridgeTests testHostMarginsFollowBundledPageTheme]' passed (0.453 seconds).
+Test Case '-[T2BLEControlTests.WebBridgeTests testImmediateReconnectWithDelayedDisconnectReceipt]' passed (0.352 seconds).
+Test Case '-[T2BLEControlTests.WebBridgeTests testPairingFailurePresentsRecoveryHint]' passed (0.356 seconds).
+Test Case '-[T2BLEControlTests.WebBridgeTests testReadyAutomaticReloadRealFetchAndDisconnect]' passed (1.855 seconds).
+Test Case '-[T2BLEControlTests.WebBridgeTests testResumeHelperReloadsBundledPageWithoutLosingLink]' passed (0.720 seconds).
+Test Case '-[T2BLEControlTests.WebBridgeTests testSaveThenRebootAutomaticallyReopensDashboard]' passed (4.118 seconds).
+Test Case '-[T2BLEControlTests.WebBridgeTests testWriteCallbackOnEncodingError]' passed (0.345 seconds).
+Test Case '-[T2BLEControlUITests.LayoutTests testOfflinePortraitAndLandscape]' passed (14.459 seconds).
+
+Separate gesture run with mock BLE in a temporary simulator target
+{'result': 'Passed', 'passedTests': 1, 'failedTests': 0, 'skippedTests': 0}
+Test Case '-[T2BLEControlUITests.LayoutTests testSwipe]' passed (24.121 seconds).
+
+HTML SHA-256 b2a6f3df49bb1913abbbcbe5f2a79481371b1c1fac25080f765756ae282e4251
+JS SHA-256 ce5a5779311795b8529df9c522d2e730f43e6ed5ed712124d3288d7397bcd335
+Debug-iphonesimulator HTML unchanged, bundle metadata OK
+Release-iphoneos HTML unchanged, bundle metadata OK
+Release arm64, iOS 15.0, unsigned, no mobileprovision or test bundles
+IPA verified, file count 7 bytes 237742
+SHA-256 29ca793b82bac123abafc665321680b265a894fdd24272ded8f841b9d6652338 T2BLEControl-1.0-2-Release-unsigned.ipa

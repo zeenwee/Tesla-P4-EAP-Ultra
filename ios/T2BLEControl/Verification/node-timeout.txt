@@ -1,0 +1,43 @@
+— bridge exposed
+  ok  window.T2Ble 暴露 connect/request
+  ok  检测到原生蓝牙桥（T2Native）
+— 未连接时拒绝 /api，非 /api 透传
+  ok  未连接时 /api 请求报「蓝牙未连接」
+  ok  非 /api 请求走原生 fetch
+— 连接
+  ok  connect() 后 isConnected=true
+  ok  调用原生 T2Native.connect()
+  ok  连接后请求保持亮屏
+  ok  原生回调挂载
+— 第一个 GET
+  ok  响应 ok/status=200
+  ok  响应 JSON 完整（跨分片 UTF-8 中文正确）
+  ok  设备收到的请求行正确
+  ok  空 body 不附带 body 字段
+  ok  每次写入分片 <= 20 字节（共 3 片）
+— 第二个请求
+  ok  响应按 23 字节多片通知分片发送并重组
+— POST 表单 body
+  ok  POST URLSearchParams body 原样传给设备
+  ok  POST method/body 字段正确
+— 并发排队 + 相同 GET 合并且顺序执行
+  ok  并发请求各自拿到正确响应
+  ok  并发同路径 GET 合并为 1 次设备请求（共 2 次）
+— 绝对 URL 也走 BLE；/update 不被拦截
+  ok  http://host/api/... 提取路径后走 BLE
+  ok  /update 不被 BLE 桥拦截
+— 断开：挂起请求失败
+  ok  断开时挂起请求立即失败
+  ok  断开后 isConnected=false
+— 重连
+  ok  重连成功
+  ok  重连后请求正常
+— 真实 30 秒请求超时与队列恢复
+  ok  无响应的请求按时结束（30.00 秒）
+  ok  超时后下一个请求可以完成
+  ok  原路径可再次请求
+— 连接失败路径
+  ok  原生报错时 connect() reject 且带原因
+  ok  失败后保持未连接
+
+RESULT pass=29 fail=0
