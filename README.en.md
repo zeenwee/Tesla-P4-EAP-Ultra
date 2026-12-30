@@ -1,48 +1,58 @@
-<h1 align="center">waveshare-P4-EAP-Ultra</h1>
-
-<p align="center"><b>Waveshare ESP32&#8209;P4 3&#8209;channel CAN universal firmware</b><br />
-ETH&#8209;M (Ethernet) × Wi&#8209;Fi C5 × Wi&#8209;Fi C6 &nbsp;·&nbsp; one firmware image, board type detected at boot</p>
-
+<a name="top"></a>
 <p align="center">
-  <img src="docs/images/badge-firmware.svg" height="22" alt="Firmware V2.0 · 2026-12-30" />
-  <img src="docs/images/badge-platform.svg" height="22" alt="ESP32-P4 rev3.x" />
-  <img src="docs/images/badge-can.svg" height="22" alt="3× CAN 500 kbit/s" />
-  <img src="docs/images/badge-license.svg" height="22" alt="License GPL-3.0" />
-  <img src="docs/images/badge-tests.svg" height="22" alt="9069 host checks, 0 fail" />
+  <img src="docs/images/p4-can.svg" width="100%" alt="waveshare-P4-EAP-Ultra · Waveshare ESP32-P4 triple CAN controller" />
 </p>
 
-<p align="center"><b>English</b> &nbsp;·&nbsp; <a href="README.md">简体中文</a></p>
+<p align="center"><a href="README.md">简体中文</a>　<b>English</b> &nbsp; │ &nbsp; <a href="#2-supported-hardware">Boards</a> &nbsp; · &nbsp; <a href="#5-quick-start-flashing">Flashing</a> &nbsp; · &nbsp; <a href="#3-feature-list">Features</a> &nbsp; · &nbsp; <a href="https://github.com/zeenwee/waveshare-P4-EAP-Ultra/releases/download/v2.0-20261230/P4-3CAN-User-Manual-V2.0.pdf">Manual</a> &nbsp; · &nbsp; <a href="#9-documentation">Docs</a></p>
+
+## P4 triple CAN · Firmware and downloads
+
+All three CAN buses on the Waveshare ESP32-P4 default to 500 kbit/s. Choose one of the two firmware images by board and flash size.
+
+| Board | Image | Flash |
+| :--- | :--- | :--- |
+| **ETH-M** | `rev3-c5` | 32&nbsp;MB |
+| **Wi-Fi C5** | `rev3-c5` | 32&nbsp;MB |
+| **Wi-Fi C6** | `rev3` | 16&nbsp;MB |
+
+**[P4 firmware V2.0 ZIP](https://github.com/zeenwee/waveshare-P4-EAP-Ultra/releases/download/v2.0-20261230/P4-3CAN-ETH-WIFI-V2.0.zip)** · [Release notes](https://github.com/zeenwee/waveshare-P4-EAP-Ultra/releases/tag/v2.0-20261230) · [Checksums](https://github.com/zeenwee/waveshare-P4-EAP-Ultra/releases/download/v2.0-20261230/SHA256SUMS.txt) · [Build info](release/P4-3CAN-ETH-WIFI-V2.0/build-info.json)
+
+**P4 Bluetooth** · [Android APK](https://github.com/zeenwee/waveshare-P4-EAP-Ultra/releases/download/v2.0-20261230/P4-3CAN-BLE-Control-Android-v1.0.apk) · [Unsigned iOS IPA](https://github.com/zeenwee/waveshare-P4-EAP-Ultra/releases/download/v2.0-20261230/P4-3CAN-BLE-Control-iOS-v1.0-unsigned.ipa) · [Web Bluetooth](https://github.com/zeenwee/waveshare-P4-EAP-Ultra/releases/download/v2.0-20261230/P4-3CAN-BLE-Control-Web.html)
+
+The C5 and C6 boards advertise as `JIANG-P4-3can`. Use the web dashboard over Ethernet on ETH-M.
+
+## S3 dual CAN · iPhone app
+
+**[2CAN Bluetooth Control 1.0 (2)](https://github.com/zeenwee/waveshare-P4-EAP-Ultra/releases/tag/t2can-ios-v1.0-2)** is for ESP32-S3 boards advertising as `JIANG-2CAN`. This build restores scrolling in vehicle setup and settings, and reconnects automatically after an unexpected disconnect.
+
+**[Unsigned 2CAN IPA](https://github.com/zeenwee/waveshare-P4-EAP-Ultra/releases/download/t2can-ios-v1.0-2/T2BLEControl-1.0-2-Release-unsigned.ipa)** · [Source ZIP](https://github.com/zeenwee/waveshare-P4-EAP-Ultra/releases/download/t2can-ios-v1.0-2/T2BLEControl-1.0-2-ios.zip) · [Xcode](ios/T2BLEControl) · [Checksums](https://github.com/zeenwee/waveshare-P4-EAP-Ultra/releases/download/t2can-ios-v1.0-2/SHA256SUMS.txt)
+
+Both IPAs require signing and iOS 15.0 or later on iPhone. The 2CAN app passed [simulator tests](ios/T2BLEControl/Verification/验收记录.md). Physical BLE testing is pending.
+
+<details>
+<summary>View 2CAN simulator screenshots and scroll tests</summary>
 
 <p align="center">
-  <img src="docs/images/01-home.png" width="18%" alt="Home: vehicle status / three CAN buses / battery health" />
-  <img src="docs/images/02-more.png" width="18%" alt="More: driver assist / lighting / auto shift / away park" />
-  <img src="docs/images/03-away-park.png" width="18%" alt="Away Park dedicated control page" />
-  <img src="docs/images/04-capture.png" width="18%" alt="Capture / frame TX / device events" />
-  <img src="docs/images/05-settings.png" width="18%" alt="Settings: appearance / vehicle / OTA / Ethernet / pins" />
+  <img src="ios/T2BLEControl/Verification/Mock/sim-mock-swipe-setup-end.png" width="26%" alt="Bottom of vehicle setup" />
+  <img src="ios/T2BLEControl/Verification/Mock/sim-mock-home.png" width="26%" alt="2CAN home" />
+  <img src="ios/T2BLEControl/Verification/Mock/sim-mock-swipe-settings-end.png" width="26%" alt="Settings after scrolling" />
 </p>
 
-<p align="center"><sub>Home · More features · Away Park · Capture · Settings (screenshots rendered from the in-repo offline preview page with mock data, not live vehicle data)</sub></p>
+On the iPhone 17 simulator with mock BLE responses, vehicle setup scrolled to the bottom and one swipe moved the settings page by 449 CSS pixels.
 
----
+</details>
 
-## 📥 Downloads
+> [!WARNING]
+> This project rewrites vehicle CAN frames. Use it for personal research only, with the vehicle stationary in a closed area under safe conditions. Do not test strobes, automatic shifting, Away Park or summon unlock on public roads. Follow the vehicle’s own warnings and actual state. Use at your own risk.
 
-| I want… | File / link |
-| --- | --- |
-| 📦 **Firmware release package** (C5 + C6 variants, Android APK, one-click flasher) | [`P4-3CAN-ETH-WIFI-V2.0.zip`](release/P4-3CAN-ETH-WIFI-V2.0.zip) (18.4 MB) · [Release page](https://github.com/zeenwee/waveshare-P4-EAP-Ultra/releases/tag/v2.0-20261230) |
-| 📱 **Android app** (BLE control, no hotspot needed) | [`P4-3CAN-BLE控制-Android-v1.0.apk`](release/P4-3CAN-BLE控制-Android-v1.0.apk) (112 KB) |
-| 🧩 **Android source** | [`android-apk/`](android-apk) (open directly in Android Studio, pure Java) |
-| 🌐 **BLE control page (web, no install)** | [`P4-3CAN-BLE控制页.html`](release/P4-3CAN-BLE控制页.html) (desktop Chrome / Edge; on iPhone open it in the Bluefy browser) |
-| 📖 **User manual** (full feature manual, Chinese) | [`PDF`](docs/P4-3CAN-ETH-WIFI-V2.0-功能说明书.pdf) · [`HTML`](docs/P4-3CAN-ETH-WIFI-V2.0-功能说明书.html) |
-| 🍎 **iOS app** (iPhone · iOS 15.0+ · unsigned, self-sign) | [`P4-3CAN-BLE控制-iOS-v1.0-unsigned.ipa`](release/P4-3CAN-BLE控制-iOS-v1.0-unsigned.ipa) (186 KB) · [Release asset](https://github.com/zeenwee/waveshare-P4-EAP-Ultra/releases/download/v2.0-20261230/P4-3CAN-BLE-Control-iOS-v1.0-unsigned.ipa) (sideload with AltStore / Sideloadly / TrollStore; or keep using the web BLE page + Bluefy) |
-| 🧾 Checksums & build info | [`SHA256SUMS.txt`](release/P4-3CAN-ETH-WIFI-V2.0/SHA256SUMS.txt) · [`build-info.json`](release/P4-3CAN-ETH-WIFI-V2.0/build-info.json) · [`测试说明.txt`](release/P4-3CAN-ETH-WIFI-V2.0/测试说明.txt) |
+## P4 dashboard
 
-> ⚠️ **Disclaimer**: this project rewrites CAN bus frames and implements driving-related features. **Use it for personal study and research only, in closed areas, with the vehicle stationary and all safety conditions met.**
-> Always trust the vehicle's own prompts and actual state; you use it at your own risk. Do not test lighting strobes, auto gear shift, Away Park or summon unlock on public roads.
+<p align="center"><img src="docs/images/p4-dashboard.png" width="100%" alt="P4 · Home / Features / Away Park / Capture / Settings" /></p>
 
----
+<p align="center"><a href="docs/images/01-home.png">Home</a> &nbsp; · &nbsp; <a href="docs/images/02-more.png">Features</a> &nbsp; · &nbsp; <a href="docs/images/03-away-park.png">Away Park</a> &nbsp; · &nbsp; <a href="docs/images/04-capture.png">Capture</a> &nbsp; · &nbsp; <a href="docs/images/05-settings.png">Settings</a><br/><sub>Select a page name for the full screenshot. The offline preview uses simulated data.</sub></p>
 
-## Contents
+<details>
+<summary><b>Browse the P4 technical reference</b></summary>
 
 - [1. What this firmware is](#1-what-this-firmware-is)
 - [2. Supported hardware](#2-supported-hardware)
@@ -64,6 +74,8 @@ ETH&#8209;M (Ethernet) × Wi&#8209;Fi C5 × Wi&#8209;Fi C6 &nbsp;·&nbsp; one fi
 - [10. Known limitations & unverified items](#10-known-limitations--unverified-items)
 - [11. Credits & license](#11-credits--license)
 - [12. Repository stats](#12-repository-stats)
+
+</details>
 
 ---
 
@@ -243,7 +255,10 @@ flowchart LR
 
 ## 5. Quick start (flashing)
 
-1. Download and extract [`release/P4-3CAN-ETH-WIFI-V2.0.zip`](release/P4-3CAN-ETH-WIFI-V2.0.zip):
+> [!CAUTION]
+> These instructions apply only to P4 boards. Flashing the merged image clears NVS. Check your board variant and settings before flashing.
+
+1. Download and extract [`release/P4-3CAN-ETH-WIFI-V2.0.zip`](https://github.com/zeenwee/waveshare-P4-EAP-Ultra/releases/download/v2.0-20261230/P4-3CAN-ETH-WIFI-V2.0.zip):
 
    | Path | Content |
    | --- | --- |
@@ -275,17 +290,17 @@ flowchart LR
 
 ## 6. Client apps
 
-The web dashboard and the apps share one UI and the same `/api/` protocol:
+The following clients and developer resources target P4 boards. For S3 dual CAN, see the [2CAN iOS project](ios/T2BLEControl).
 
 | Platform | What to use | Notes |
 | --- | --- | --- |
-| **Android** | [`P4-3CAN-BLE控制-Android-v1.0.apk`](release/P4-3CAN-BLE控制-Android-v1.0.apk) | Native BLE bridge (WebView embedding the same control page); no hotspot needed, full feature set on launch; foldable-friendly; Android 8.0+ |
+| **Android** | [`P4-3CAN-BLE控制-Android-v1.0.apk`](https://github.com/zeenwee/waveshare-P4-EAP-Ultra/releases/download/v2.0-20261230/P4-3CAN-BLE-Control-Android-v1.0.apk) | Native BLE bridge (WebView embedding the same control page); no hotspot needed, full feature set on launch; foldable-friendly; Android 8.0+ |
 | **Android source** | [`android-apk/`](android-apk) | Android Studio project (pure Java: `MainActivity` / `BleManager` / `NativeBridge`), `build_apk.ps1` rebuilds in one step |
-| **iOS** | [`P4-3CAN-BLE控制-iOS-v1.0-unsigned.ipa`](release/P4-3CAN-BLE控制-iOS-v1.0-unsigned.ipa) | Native BLE bridge (WKWebView embedding the same control page, `window.P4Native`); **iPhone · iOS 15.0+**; `P4-3CAN 蓝牙控制` v1.0 (bundle ID `com.p4can.blecontrol`); **unsigned Release build** — sideload with AltStore / Sideloadly / TrollStore (or 爱思助手 on Windows) |
-| **Web BLE control page** | [`P4-3CAN-BLE控制页.html`](release/P4-3CAN-BLE控制页.html) | Web Bluetooth, no install: desktop Chrome / Edge; **on iPhone open it in the Bluefy browser** (iOS Safari / WKWebView has no Web Bluetooth) |
+| **iOS** | [`P4-3CAN-BLE控制-iOS-v1.0-unsigned.ipa`](https://github.com/zeenwee/waveshare-P4-EAP-Ultra/releases/download/v2.0-20261230/P4-3CAN-BLE-Control-iOS-v1.0-unsigned.ipa) | Native BLE bridge (WKWebView embedding the same control page, `window.P4Native`); **iPhone · iOS 15.0+**; `P4-3CAN 蓝牙控制` v1.0 (bundle ID `com.p4can.blecontrol`); **unsigned Release build** — sideload with AltStore / Sideloadly / TrollStore (or 爱思助手 on Windows) |
+| **Web BLE control page** | [`P4-3CAN-BLE控制页.html`](https://github.com/zeenwee/waveshare-P4-EAP-Ultra/releases/download/v2.0-20261230/P4-3CAN-BLE-Control-Web.html) | Web Bluetooth, no install: desktop Chrome / Edge; **on iPhone open it in the Bluefy browser** (iOS Safari / WKWebView has no Web Bluetooth) |
 | **iOS dev kit** | [`share/p4-3can-ble-ios/`](share/p4-3can-ble-ios/README-苹果版开发说明.md) | BLE protocol, CoreBluetooth notes, WKWebView `window.P4Native` bridge contract, Android reference source, screenshots |
 
-**BLE protocol quick reference**
+**P4 BLE protocol quick reference**
 
 | Item | Value |
 | --- | --- |
@@ -318,6 +333,7 @@ docs/                            documentation (user manual PDF/HTML, Away Park 
 .github/workflows/               daily stats chart refresh (update-stats.yml)
 preview/                         offline preview HTML (ui-preview.html, open in a browser) and older screenshots
 share/                           BLE control page / iOS dev kit / Android source copy / dev-kit zip
+ios/T2BLEControl/                S3 dual CAN iOS app (Xcode project, tests and verification notes)
 android-apk/                     Android BLE control app source (pure Java; open in Android Studio)
 capture/                         real-vehicle capture data (CSV) and references (DBC / signal tables)
 release/                         latest release package (C5 + C6), Android APK / iOS IPA, BLE control page
@@ -376,12 +392,14 @@ Most documents are written in Chinese (the project's working language).
 
 ## 10. Known limitations & unverified items
 
+These limitations apply to P4 firmware and clients. See the [2CAN verification notes](ios/T2BLEControl/Verification/验收记录.md) for the S3 dual CAN app.
+
 - **Vehicle power state machine (2026-12-30)**: passed host offline tests (7387 checks), built for both variants and flashed into a C5 board, **not yet verified in a vehicle**. The `0x2E1` field layout comes from a public reference DBC in the repo (`capture/ref/Model3CAN.dbc`). If the vehicle does not send mux1 or sends values outside the table, the state machine stays in UNKNOWN / FAULT (which **blocks all extra transmission**).
 - **Away Park**: the flow has been tested and capture-verified on some vehicles (Model Y Legacy); when the vehicle's `0x24E` slot frames are all zero, the firmware falls back to the `0x399 ready` bit. Behaviour may differ across models / infotainment versions; the 0x3A1 seed and paging are auto-detected.
 - **`0x331`**: sleep / wake replay timing depends on the infotainment version — verify in a vehicle; the P0-1 item (no bus-off fuse for 0x331) is not fixed yet.
 - **ETH-M board**: no Wi-Fi / Bluetooth; `/api/wifi/*` and `/api/s3xy/*` reply with compatibility stubs (writes return 409), and Bluetooth-dependent features (auto gear shift, S3XY) are unavailable.
 - **iOS**: the IPA is an unsigned Release build (no TestFlight link), so it must be self-signed before installing (AltStore / Sideloadly / TrollStore, or 爱思助手 on Windows); requires **iPhone · iOS 15.0+** (not adapted for iPad). Alternatively keep using the web BLE page in the Bluefy browser.
-- **Screenshots**: all come from the in-repo offline preview (mock data), not from a live vehicle.
+- **P4 screenshots**: all come from the in-repo offline preview (mock data), not from a live vehicle.
 - Defaults, API fields and the reason-code table are documented in the user manual and the development log.
 
 ---
@@ -401,3 +419,6 @@ Most documents are written in Chinese (the project's working language).
 
 <p align="center"><sub>Views come from the GitHub Traffic API (rolling 14-day window, accumulated day by day); stars come from the GitHub Stargazers API.<br />
 Charts are refreshed daily by <code>.github/workflows/update-stats.yml</code> (script <code>tools/update_stats.py</code>, data in <code>docs/stats/history.json</code>).</sub></p>
+
+
+<p align="center"><a href="#top">Back to top ↑</a></p>

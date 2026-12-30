@@ -1,48 +1,58 @@
-<h1 align="center">waveshare-P4-EAP-Ultra</h1>
-
-<p align="center"><b>Waveshare ESP32&#8209;P4 三路 CAN 通用固件</b><br />
-ETH&#8209;M（以太网）× Wi&#8209;Fi C5 × Wi&#8209;Fi C6 &nbsp;·&nbsp; 同一份固件，开机自动识别板型</p>
-
+<a name="top"></a>
 <p align="center">
-  <img src="docs/images/badge-firmware.svg" height="22" alt="Firmware V2.0 · 2026-12-30" />
-  <img src="docs/images/badge-platform.svg" height="22" alt="ESP32-P4 rev3.x" />
-  <img src="docs/images/badge-can.svg" height="22" alt="3× CAN 500 kbit/s" />
-  <img src="docs/images/badge-license.svg" height="22" alt="License GPL-3.0" />
-  <img src="docs/images/badge-tests.svg" height="22" alt="9069 host checks, 0 fail" />
+  <img src="docs/images/p4-can.svg" width="100%" alt="waveshare-P4-EAP-Ultra · Waveshare ESP32-P4 三路 CAN 控制器" />
 </p>
 
-<p align="center"><a href="README.en.md">English</a> &nbsp;·&nbsp; <b>简体中文</b></p>
+<p align="center"><b>简体中文</b>　<a href="README.en.md">English</a> &nbsp; │ &nbsp; <a href="#二支持的硬件">板型</a> &nbsp; · &nbsp; <a href="#五快速开始刷机">刷机</a> &nbsp; · &nbsp; <a href="#三功能清单">功能</a> &nbsp; · &nbsp; <a href="https://github.com/zeenwee/waveshare-P4-EAP-Ultra/releases/download/v2.0-20261230/P4-3CAN-User-Manual-V2.0.pdf">手册</a> &nbsp; · &nbsp; <a href="#九文档索引">文档</a></p>
+
+## P4 三路 CAN · 固件与下载
+
+Waveshare ESP32-P4 的三路 CAN 默认均为 500 kbit/s。固件包内有两种镜像，请按板型和 Flash 容量选择。
+
+| 板型 | 固件镜像 | Flash |
+| :--- | :--- | :--- |
+| **ETH-M** | `rev3-c5` | 32&nbsp;MB |
+| **Wi-Fi C5** | `rev3-c5` | 32&nbsp;MB |
+| **Wi-Fi C6** | `rev3` | 16&nbsp;MB |
+
+**[P4 固件 V2.0 ZIP](https://github.com/zeenwee/waveshare-P4-EAP-Ultra/releases/download/v2.0-20261230/P4-3CAN-ETH-WIFI-V2.0.zip)**　[发布页](https://github.com/zeenwee/waveshare-P4-EAP-Ultra/releases/tag/v2.0-20261230) · [校验](https://github.com/zeenwee/waveshare-P4-EAP-Ultra/releases/download/v2.0-20261230/SHA256SUMS.txt) · [构建信息](release/P4-3CAN-ETH-WIFI-V2.0/build-info.json)
+
+**P4 蓝牙**　[安卓 APK](https://github.com/zeenwee/waveshare-P4-EAP-Ultra/releases/download/v2.0-20261230/P4-3CAN-BLE-Control-Android-v1.0.apk) · [iOS 未签名 IPA](https://github.com/zeenwee/waveshare-P4-EAP-Ultra/releases/download/v2.0-20261230/P4-3CAN-BLE-Control-iOS-v1.0-unsigned.ipa) · [Web](https://github.com/zeenwee/waveshare-P4-EAP-Ultra/releases/download/v2.0-20261230/P4-3CAN-BLE-Control-Web.html)
+
+蓝牙客户端适用于 C5 和 C6，广播名为 `JIANG-P4-3can`。ETH-M 通过以太网访问网页控制台。
+
+## S3 双路 CAN · iPhone 客户端
+
+**[2CAN 蓝牙控制 1.0 (2)](https://github.com/zeenwee/waveshare-P4-EAP-Ultra/releases/tag/t2can-ios-v1.0-2)** 适用于广播名为 `JIANG-2CAN` 的 ESP32-S3 控制器。此版本修复了车型页与设置页的滚动问题，并支持意外断线自动重连。
+
+**[2CAN 未签名 IPA](https://github.com/zeenwee/waveshare-P4-EAP-Ultra/releases/download/t2can-ios-v1.0-2/T2BLEControl-1.0-2-Release-unsigned.ipa)**　[源码 ZIP](https://github.com/zeenwee/waveshare-P4-EAP-Ultra/releases/download/t2can-ios-v1.0-2/T2BLEControl-1.0-2-ios.zip) · [Xcode](ios/T2BLEControl) · [校验](https://github.com/zeenwee/waveshare-P4-EAP-Ultra/releases/download/t2can-ios-v1.0-2/SHA256SUMS.txt)
+
+两款 IPA 均需自行签名，支持 iOS 15.0 及以上的 iPhone。2CAN 已通过[模拟器测试](ios/T2BLEControl/Verification/验收记录.md)，真机蓝牙待验证。
+
+<details>
+<summary>查看 2CAN 模拟器截图与滑动测试</summary>
 
 <p align="center">
-  <img src="docs/images/01-home.png" width="18%" alt="首页：车辆状态 / 三路 CAN / 电池健康" />
-  <img src="docs/images/02-more.png" width="18%" alt="更多功能：智驾核心 / 灯光 / 自动换挡 / 离车泊入" />
-  <img src="docs/images/03-away-park.png" width="18%" alt="离车泊入独立控制页" />
-  <img src="docs/images/04-capture.png" width="18%" alt="抓包 / 报文发送 TX / 设备事件" />
-  <img src="docs/images/05-settings.png" width="18%" alt="设置：外观 / 车型 / OTA / 以太网 / 引脚" />
+  <img src="ios/T2BLEControl/Verification/Mock/sim-mock-swipe-setup-end.png" width="26%" alt="车型页滚动到底部" />
+  <img src="ios/T2BLEControl/Verification/Mock/sim-mock-home.png" width="26%" alt="2CAN 首页" />
+  <img src="ios/T2BLEControl/Verification/Mock/sim-mock-swipe-settings-end.png" width="26%" alt="设置页上滑后" />
 </p>
 
-<p align="center"><sub>首页 · 更多功能 · 离车泊入 · 抓包 · 设置（截图由仓库内离线预览页面 + 模拟数据生成，非实车数据）</sub></p>
+在 iPhone 17 模拟器中使用模拟蓝牙回包。车型页滑到了底部，设置页一次上滑移动 449 CSS 像素。
 
----
+</details>
 
-## 📥 下载
+> [!WARNING]
+> 本项目会改写车辆 CAN 报文。仅限个人学习研究，请在封闭场地、车辆静止且安全条件满足时使用。请勿在公共道路上测试爆闪、自动换挡、离车泊入或召唤解锁。以车辆原厂提示与实际状态为准，风险由使用者承担。
 
-| 我要… | 文件 / 入口 |
-| --- | --- |
-| 📦 **固件发布包**（C5 + C6 双变体、Android APK、一键刷机） | [`P4-3CAN-ETH-WIFI-V2.0.zip`](release/P4-3CAN-ETH-WIFI-V2.0.zip)（18.4 MB） · [Release 页](https://github.com/zeenwee/waveshare-P4-EAP-Ultra/releases/tag/v2.0-20261230) |
-| 📱 **Android App**（蓝牙控制，无需热点） | [`P4-3CAN-BLE控制-Android-v1.0.apk`](release/P4-3CAN-BLE控制-Android-v1.0.apk)（112 KB） |
-| 🧩 **Android 工程源码** | [`android-apk/`](android-apk)（Android Studio 可直接打开，纯 Java） |
-| 🌐 **蓝牙控制页（Web，免安装）** | [`P4-3CAN-BLE控制页.html`](release/P4-3CAN-BLE控制页.html)（桌面 Chrome / Edge；iPhone 用 Bluefy 浏览器打开） |
-| 📖 **操作手册**（全功能说明书） | [`PDF`](docs/P4-3CAN-ETH-WIFI-V2.0-功能说明书.pdf) · [`HTML`](docs/P4-3CAN-ETH-WIFI-V2.0-功能说明书.html) |
-| 🍎 **iOS App**（iPhone · iOS 15.0+ · 未签名需自签） | [`P4-3CAN-BLE控制-iOS-v1.0-unsigned.ipa`](release/P4-3CAN-BLE控制-iOS-v1.0-unsigned.ipa)（186 KB） · [Release 附件](https://github.com/zeenwee/waveshare-P4-EAP-Ultra/releases/download/v2.0-20261230/P4-3CAN-BLE-Control-iOS-v1.0-unsigned.ipa)（AltStore / Sideloadly / 爱思助手自签；不想自签可继续用 Web 蓝牙页 + Bluefy） |
-| 🧾 校验信息 | [`SHA256SUMS.txt`](release/P4-3CAN-ETH-WIFI-V2.0/SHA256SUMS.txt) · [`build-info.json`](release/P4-3CAN-ETH-WIFI-V2.0/build-info.json) · [`测试说明.txt`](release/P4-3CAN-ETH-WIFI-V2.0/测试说明.txt) |
+## P4 控制面板
 
-> ⚠️ **免责声明**：本项目涉及车辆 CAN 总线改写与驾驶相关功能，**仅限封闭场地、车辆静止且安全条件满足时个人学习研究使用**。
-> 一切以车辆原厂提示与实际状态为准，使用风险自负；请勿在公共道路上测试爆闪、自动换挡、离车泊入、召唤解锁等功能。
+<p align="center"><img src="docs/images/p4-dashboard.png" width="100%" alt="P4 · 首页 / 更多功能 / 离车泊入 / 抓包 / 设置" /></p>
 
----
+<p align="center"><a href="docs/images/01-home.png">首页</a> &nbsp; · &nbsp; <a href="docs/images/02-more.png">更多功能</a> &nbsp; · &nbsp; <a href="docs/images/03-away-park.png">离车泊入</a> &nbsp; · &nbsp; <a href="docs/images/04-capture.png">抓包</a> &nbsp; · &nbsp; <a href="docs/images/05-settings.png">设置</a><br/><sub>选择页面名称可查看完整截图。画面来自离线预览，使用模拟数据。</sub></p>
 
-## 目录
+<details>
+<summary><b>展开 P4 技术目录</b></summary>
 
 - [一、这个固件是什么](#一这个固件是什么)
 - [二、支持的硬件](#二支持的硬件)
@@ -64,6 +74,8 @@ ETH&#8209;M（以太网）× Wi&#8209;Fi C5 × Wi&#8209;Fi C6 &nbsp;·&nbsp; 同
 - [十、已知限制与未验证项](#十已知限制与未验证项)
 - [十一、致谢与许可](#十一致谢与许可)
 - [十二、仓库数据](#十二仓库数据)
+
+</details>
 
 ---
 
@@ -243,7 +255,10 @@ flowchart LR
 
 ## 五、快速开始（刷机）
 
-1. 下载并解压 [`release/P4-3CAN-ETH-WIFI-V2.0.zip`](release/P4-3CAN-ETH-WIFI-V2.0.zip)，包内包含：
+> [!CAUTION]
+> 以下步骤只适用于 P4 三路板。整片刷写会清空 NVS 配置，请先核对板型和需要保留的设置。
+
+1. 下载并解压 [`release/P4-3CAN-ETH-WIFI-V2.0.zip`](https://github.com/zeenwee/waveshare-P4-EAP-Ultra/releases/download/v2.0-20261230/P4-3CAN-ETH-WIFI-V2.0.zip)，包内包含：
 
    | 路径 | 内容 |
    | --- | --- |
@@ -275,17 +290,17 @@ flowchart LR
 
 ## 六、客户端 App
 
-网页面板与 App 是同一套界面和 `/api/` 协议：
+以下客户端与开发资料适用于 P4 三路板。S3 双路板请使用 [2CAN iOS 工程](ios/T2BLEControl)。
 
 | 平台 | 用什么 | 说明 |
 | --- | --- | --- |
-| **Android** | [`P4-3CAN-BLE控制-Android-v1.0.apk`](release/P4-3CAN-BLE控制-Android-v1.0.apk) | 原生 BLE 桥接（WebView 内嵌同一份控制页）；无需连热点，主界面即全部功能；适配折叠屏；Android 8.0+ |
+| **Android** | [`P4-3CAN-BLE控制-Android-v1.0.apk`](https://github.com/zeenwee/waveshare-P4-EAP-Ultra/releases/download/v2.0-20261230/P4-3CAN-BLE-Control-Android-v1.0.apk) | 原生 BLE 桥接（WebView 内嵌同一份控制页）；无需连热点，主界面即全部功能；适配折叠屏；Android 8.0+ |
 | **Android 源码** | [`android-apk/`](android-apk) | Android Studio 工程（纯 Java：`MainActivity` / `BleManager` / `NativeBridge`），`build_apk.ps1` 一键重打包 |
-| **iOS** | [`P4-3CAN-BLE控制-iOS-v1.0-unsigned.ipa`](release/P4-3CAN-BLE控制-iOS-v1.0-unsigned.ipa) | 原生 BLE 桥接（WKWebView 内嵌同一份控制页，`window.P4Native`）；**iPhone · iOS 15.0+**；`P4-3CAN 蓝牙控制` v1.0（Bundle ID `com.p4can.blecontrol`）；**未签名 Release 构建**，需用 AltStore / Sideloadly / 爱思助手「IPA 签名」或 TrollStore 自签安装 |
-| **Web 蓝牙控制页** | [`P4-3CAN-BLE控制页.html`](release/P4-3CAN-BLE控制页.html) | Web Bluetooth，免安装：桌面 Chrome / Edge；**iPhone 用 Bluefy 浏览器打开**（iOS 的 Safari / WKWebView 不支持 Web Bluetooth） |
+| **iOS** | [`P4-3CAN-BLE控制-iOS-v1.0-unsigned.ipa`](https://github.com/zeenwee/waveshare-P4-EAP-Ultra/releases/download/v2.0-20261230/P4-3CAN-BLE-Control-iOS-v1.0-unsigned.ipa) | 原生 BLE 桥接（WKWebView 内嵌同一份控制页，`window.P4Native`）；**iPhone · iOS 15.0+**；`P4-3CAN 蓝牙控制` v1.0（Bundle ID `com.p4can.blecontrol`）；**未签名 Release 构建**，需用 AltStore / Sideloadly / 爱思助手「IPA 签名」或 TrollStore 自签安装 |
+| **Web 蓝牙控制页** | [`P4-3CAN-BLE控制页.html`](https://github.com/zeenwee/waveshare-P4-EAP-Ultra/releases/download/v2.0-20261230/P4-3CAN-BLE-Control-Web.html) | Web Bluetooth，免安装：桌面 Chrome / Edge；**iPhone 用 Bluefy 浏览器打开**（iOS 的 Safari / WKWebView 不支持 Web Bluetooth） |
 | **iOS 开发资料** | [`share/p4-3can-ble-ios/`](share/p4-3can-ble-ios/README-苹果版开发说明.md) | BLE 协议、CoreBluetooth 要点、WKWebView `window.P4Native` 桥接约定、Android 参考源码、截图 |
 
-**蓝牙协议速查**
+**P4 蓝牙协议速查**
 
 | 项 | 值 |
 | --- | --- |
@@ -318,6 +333,7 @@ docs/                            文档（操作手册 PDF/HTML、离车泊入�
 .github/workflows/               每日自动刷新统计图（update-stats.yml）
 preview/                         离线预览 HTML（ui-preview.html，双击可看）与历史截图
 share/                           BLE 控制页 / iOS 开发资料 / 安卓工程副本 / 开发包 zip
+ios/T2BLEControl/                S3 双路 2CAN 蓝牙控制（iOS 15+、Xcode 工程、测试与验收记录）
 android-apk/                     Android 蓝牙控制 App 工程源码（Kotlin 无需，纯 Java；Android Studio 可开）
 capture/                         实车抓包回放数据（CSV）与参考（DBC / 信号表）
 release/                         最新发布包（C5 + C6 双变体）、Android APK / iOS IPA、BLE 控制页
@@ -374,12 +390,14 @@ python tools\make_offline_preview.py   # 读 dashboard_source.html → preview\u
 
 ## 十、已知限制与未验证项
 
+以下限制涉及 P4 固件和客户端。S3 双路版的测试范围见 [2CAN 验收记录](ios/T2BLEControl/Verification/验收记录.md)。
+
 - **车辆电源状态机（2026‑12‑30）**：已通过宿主离线测试（7387 checks）、编译双变体并刷入 C5 板，**未实车验证**；`0x2E1` 字段口径来自工程内公共参考 DBC（`capture/ref/Model3CAN.dbc`），若实车不发 mux1 或值不在值表内，状态机会停留在 UNKNOWN / FAULT（此时**禁止额外发送**）。
 - **离车泊入**：已在部分车型（Model Y Legacy）上做过实车流程测试与抓包核对；本车 `0x24E` 车位帧恒零时使用 `0x399 ready` 回退判定。不同车型 / 车机版本表现可能不同，注入安全状态帧的种子与分页规则已做自动识别。
 - **`0x331`**：休眠期补发 / 唤醒补发的时序依赖车机版本，需以实车为准；上午报告中的 P0‑1（0x331 无 bus‑off 熔断）尚未修复。
 - **ETH‑M 板**：无 Wi‑Fi / 蓝牙，`/api/wifi/*`、`/api/s3xy/*` 返回兼容应答（写操作 409），依赖蓝牙的功能（自动换挡、S3XY）不可用。
 - **iOS**：安装包为未签名 Release 构建（未提供 TestFlight 链接），需自签后安装（AltStore / Sideloadly / 爱思助手「IPA 签名」，或视 iOS 版本用 TrollStore）；要求 **iPhone · iOS 15.0+**（未适配 iPad）。不想自签可继续用 Web 蓝牙页 + Bluefy 浏览器。
-- **截图**：均来自仓库内离线预览页面（模拟数据），非实车数据。
+- **P4 截图**来自仓库内离线预览页面，使用模拟数据。
 - 其他功能默认值、接口字段与原因码表见操作手册与开发日志。
 
 ---
@@ -399,3 +417,6 @@ python tools\make_offline_preview.py   # 读 dashboard_source.html → preview\u
 
 <p align="center"><sub>访问量来自 GitHub Traffic API（14 天滚动窗口，历史逐日累计）；Star 数来自 GitHub Stargazers API。<br />
 图表由 <code>.github/workflows/update-stats.yml</code> 每日自动生成（脚本 <code>tools/update_stats.py</code>，数据源 <code>docs/stats/history.json</code>）。</sub></p>
+
+
+<p align="center"><a href="#top">返回顶部 ↑</a></p>
