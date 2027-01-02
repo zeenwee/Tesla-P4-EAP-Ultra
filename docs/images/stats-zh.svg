@@ -8,12 +8,12 @@
   </defs>
 <rect x="0.5" y="0.5" width="879" height="399" rx="16" fill="#ffffff" stroke="#e5e5ea"/>
 <text x="24.0" y="35.0" font-family="-apple-system,'SF Pro Text','SF Pro Display','Segoe UI','Microsoft YaHei UI','PingFang SC','Hiragino Sans GB',sans-serif" font-size="18" font-weight="700" fill="#1d1d1f" text-anchor="start">仓库数据</text>
-<text x="856.0" y="34.0" font-family="-apple-system,'SF Pro Text','SF Pro Display','Segoe UI','Microsoft YaHei UI','PingFang SC','Hiragino Sans GB',sans-serif" font-size="11" font-weight="400" fill="#6e6e73" text-anchor="end">更新于 2027-01-01 · 每日自动更新</text>
+<text x="856.0" y="34.0" font-family="-apple-system,'SF Pro Text','SF Pro Display','Segoe UI','Microsoft YaHei UI','PingFang SC','Hiragino Sans GB',sans-serif" font-size="11" font-weight="400" fill="#6e6e73" text-anchor="end">更新于 2027-01-02 · 每日自动更新</text>
 <rect x="20" y="56" width="412" height="316" rx="16" fill="#f5f5f7"/>
 <rect x="448" y="56" width="412" height="316" rx="16" fill="#f5f5f7"/>
 <text x="44.0" y="90.0" font-family="-apple-system,'SF Pro Text','SF Pro Display','Segoe UI','Microsoft YaHei UI','PingFang SC','Hiragino Sans GB',sans-serif" font-size="13" font-weight="600" fill="#6e6e73" text-anchor="start">访问量 · 近 14 天</text>
-<text x="44.0" y="146.0" font-family="-apple-system,'SF Pro Text','SF Pro Display','Segoe UI','Microsoft YaHei UI','PingFang SC','Hiragino Sans GB',sans-serif" font-size="40" font-weight="700" fill="#1d1d1f" text-anchor="start">837</text>
-<text x="122.4" y="146.0" font-family="-apple-system,'SF Pro Text','SF Pro Display','Segoe UI','Microsoft YaHei UI','PingFang SC','Hiragino Sans GB',sans-serif" font-size="13" font-weight="400" fill="#6e6e73" text-anchor="start">次浏览 · 日均 60 次 · 峰值 327 次</text>
+<text x="44.0" y="146.0" font-family="-apple-system,'SF Pro Text','SF Pro Display','Segoe UI','Microsoft YaHei UI','PingFang SC','Hiragino Sans GB',sans-serif" font-size="40" font-weight="700" fill="#1d1d1f" text-anchor="start">893</text>
+<text x="122.4" y="146.0" font-family="-apple-system,'SF Pro Text','SF Pro Display','Segoe UI','Microsoft YaHei UI','PingFang SC','Hiragino Sans GB',sans-serif" font-size="13" font-weight="400" fill="#6e6e73" text-anchor="start">次浏览 · 日均 64 次 · 峰值 327 次</text>
 <rect x="328.0" y="81" width="8" height="8" rx="2" fill="#0071e3"/>
 <text x="340.0" y="90.0" font-family="-apple-system,'SF Pro Text','SF Pro Display','Segoe UI','Microsoft YaHei UI','PingFang SC','Hiragino Sans GB',sans-serif" font-size="11" font-weight="400" fill="#6e6e73" text-anchor="start">浏览</text>
 <circle cx="379.0" cy="85" r="3" fill="#34c759"/>
@@ -28,42 +28,42 @@
 <text x="58.0" y="217.0" font-family="-apple-system,'SF Pro Text','SF Pro Display','Segoe UI','Microsoft YaHei UI','PingFang SC','Hiragino Sans GB',sans-serif" font-size="10" font-weight="400" fill="#86868b" text-anchor="end">300</text>
 <line x1="66.0" y1="176.0" x2="408.0" y2="176.0" stroke="#e5e5ea" stroke-width="1"/>
 <text x="58.0" y="179.5" font-family="-apple-system,'SF Pro Text','SF Pro Display','Segoe UI','Microsoft YaHei UI','PingFang SC','Hiragino Sans GB',sans-serif" font-size="10" font-weight="400" fill="#86868b" text-anchor="end">400</text>
-<rect x="71.7" y="315.9" width="13.0" height="10.1" rx="3.0" fill="#0071e3" fill-opacity="0.92"/>
-<rect x="96.1" y="316.6" width="13.0" height="9.4" rx="3.0" fill="#0071e3" fill-opacity="0.92"/>
-<rect x="120.6" y="315.5" width="13.0" height="10.5" rx="3.0" fill="#0071e3" fill-opacity="0.92"/>
-<rect x="145.0" y="314.4" width="13.0" height="11.6" rx="3.0" fill="#0071e3" fill-opacity="0.92"/>
-<rect x="169.4" y="320.4" width="13.0" height="5.6" rx="3.0" fill="#0071e3" fill-opacity="0.92"/>
-<rect x="193.9" y="321.1" width="13.0" height="4.9" rx="3.0" fill="#0071e3" fill-opacity="0.92"/>
-<rect x="218.3" y="321.9" width="13.0" height="4.1" rx="3.0" fill="#0071e3" fill-opacity="0.92"/>
-<rect x="242.7" y="312.1" width="13.0" height="13.9" rx="3.0" fill="#0071e3" fill-opacity="0.92"/>
-<rect x="267.1" y="318.5" width="13.0" height="7.5" rx="3.0" fill="#0071e3" fill-opacity="0.92"/>
-<rect x="291.6" y="314.0" width="13.0" height="12.0" rx="3.0" fill="#0071e3" fill-opacity="0.92"/>
-<rect x="316.0" y="309.9" width="13.0" height="16.1" rx="3.0" fill="#0071e3" fill-opacity="0.92"/>
-<rect x="340.4" y="308.4" width="13.0" height="17.6" rx="3.0" fill="#0071e3" fill-opacity="0.92"/>
-<rect x="364.9" y="203.4" width="13.0" height="122.6" rx="3.0" fill="#0071e3" fill-opacity="0.92"/>
-<rect x="389.3" y="258.1" width="13.0" height="67.9" rx="3.0" fill="#0071e3" fill-opacity="0.92"/>
-<polyline points="78.2,320.4 102.6,318.5 127.1,322.6 151.5,319.6 175.9,321.9 200.4,322.6 224.8,323.0 249.2,321.1 273.6,322.6 298.1,322.2 322.5,321.1 346.9,318.9 371.4,280.2 395.8,296.0" fill="none" stroke="#34c759" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="78.2" cy="320.4" r="2.4" fill="#ffffff" stroke="#34c759" stroke-width="1.6"/>
-<circle cx="102.6" cy="318.5" r="2.4" fill="#ffffff" stroke="#34c759" stroke-width="1.6"/>
-<circle cx="127.1" cy="322.6" r="2.4" fill="#ffffff" stroke="#34c759" stroke-width="1.6"/>
-<circle cx="151.5" cy="319.6" r="2.4" fill="#ffffff" stroke="#34c759" stroke-width="1.6"/>
-<circle cx="175.9" cy="321.9" r="2.4" fill="#ffffff" stroke="#34c759" stroke-width="1.6"/>
-<circle cx="200.4" cy="322.6" r="2.4" fill="#ffffff" stroke="#34c759" stroke-width="1.6"/>
-<circle cx="224.8" cy="323.0" r="2.4" fill="#ffffff" stroke="#34c759" stroke-width="1.6"/>
-<circle cx="249.2" cy="321.1" r="2.4" fill="#ffffff" stroke="#34c759" stroke-width="1.6"/>
-<circle cx="273.6" cy="322.6" r="2.4" fill="#ffffff" stroke="#34c759" stroke-width="1.6"/>
-<circle cx="298.1" cy="322.2" r="2.4" fill="#ffffff" stroke="#34c759" stroke-width="1.6"/>
-<circle cx="322.5" cy="321.1" r="2.4" fill="#ffffff" stroke="#34c759" stroke-width="1.6"/>
-<circle cx="346.9" cy="318.9" r="2.4" fill="#ffffff" stroke="#34c759" stroke-width="1.6"/>
-<circle cx="371.4" cy="280.2" r="2.4" fill="#ffffff" stroke="#34c759" stroke-width="1.6"/>
-<circle cx="395.8" cy="296.0" r="2.4" fill="#ffffff" stroke="#34c759" stroke-width="1.6"/>
-<text x="66.0" y="344.0" font-family="-apple-system,'SF Pro Text','SF Pro Display','Segoe UI','Microsoft YaHei UI','PingFang SC','Hiragino Sans GB',sans-serif" font-size="10" font-weight="400" fill="#86868b" text-anchor="start">12-18</text>
-<text x="237.0" y="344.0" font-family="-apple-system,'SF Pro Text','SF Pro Display','Segoe UI','Microsoft YaHei UI','PingFang SC','Hiragino Sans GB',sans-serif" font-size="10" font-weight="400" fill="#86868b" text-anchor="middle">12-25</text>
-<text x="408.0" y="344.0" font-family="-apple-system,'SF Pro Text','SF Pro Display','Segoe UI','Microsoft YaHei UI','PingFang SC','Hiragino Sans GB',sans-serif" font-size="10" font-weight="400" fill="#86868b" text-anchor="end">12-31</text>
-<text x="44.0" y="362.0" font-family="-apple-system,'SF Pro Text','SF Pro Display','Segoe UI','Microsoft YaHei UI','PingFang SC','Hiragino Sans GB',sans-serif" font-size="10.5" font-weight="400" fill="#86868b" text-anchor="start">累计记录 946 次浏览（自 2026-12-15）· 数据来源 GitHub Traffic API</text>
+<rect x="71.7" y="316.6" width="13.0" height="9.4" rx="3.0" fill="#0071e3" fill-opacity="0.92"/>
+<rect x="96.1" y="315.5" width="13.0" height="10.5" rx="3.0" fill="#0071e3" fill-opacity="0.92"/>
+<rect x="120.6" y="314.4" width="13.0" height="11.6" rx="3.0" fill="#0071e3" fill-opacity="0.92"/>
+<rect x="145.0" y="320.4" width="13.0" height="5.6" rx="3.0" fill="#0071e3" fill-opacity="0.92"/>
+<rect x="169.4" y="321.1" width="13.0" height="4.9" rx="3.0" fill="#0071e3" fill-opacity="0.92"/>
+<rect x="193.9" y="321.9" width="13.0" height="4.1" rx="3.0" fill="#0071e3" fill-opacity="0.92"/>
+<rect x="218.3" y="312.1" width="13.0" height="13.9" rx="3.0" fill="#0071e3" fill-opacity="0.92"/>
+<rect x="242.7" y="318.5" width="13.0" height="7.5" rx="3.0" fill="#0071e3" fill-opacity="0.92"/>
+<rect x="267.1" y="314.0" width="13.0" height="12.0" rx="3.0" fill="#0071e3" fill-opacity="0.92"/>
+<rect x="291.6" y="309.9" width="13.0" height="16.1" rx="3.0" fill="#0071e3" fill-opacity="0.92"/>
+<rect x="316.0" y="308.4" width="13.0" height="17.6" rx="3.0" fill="#0071e3" fill-opacity="0.92"/>
+<rect x="340.4" y="203.4" width="13.0" height="122.6" rx="3.0" fill="#0071e3" fill-opacity="0.92"/>
+<rect x="364.9" y="258.1" width="13.0" height="67.9" rx="3.0" fill="#0071e3" fill-opacity="0.92"/>
+<rect x="389.3" y="294.9" width="13.0" height="31.1" rx="3.0" fill="#0071e3" fill-opacity="0.92"/>
+<polyline points="78.2,318.5 102.6,322.6 127.1,319.6 151.5,321.9 175.9,322.6 200.4,323.0 224.8,321.1 249.2,322.6 273.6,322.2 298.1,321.1 322.5,318.9 346.9,280.2 371.4,296.0 395.8,308.4" fill="none" stroke="#34c759" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="78.2" cy="318.5" r="2.4" fill="#ffffff" stroke="#34c759" stroke-width="1.6"/>
+<circle cx="102.6" cy="322.6" r="2.4" fill="#ffffff" stroke="#34c759" stroke-width="1.6"/>
+<circle cx="127.1" cy="319.6" r="2.4" fill="#ffffff" stroke="#34c759" stroke-width="1.6"/>
+<circle cx="151.5" cy="321.9" r="2.4" fill="#ffffff" stroke="#34c759" stroke-width="1.6"/>
+<circle cx="175.9" cy="322.6" r="2.4" fill="#ffffff" stroke="#34c759" stroke-width="1.6"/>
+<circle cx="200.4" cy="323.0" r="2.4" fill="#ffffff" stroke="#34c759" stroke-width="1.6"/>
+<circle cx="224.8" cy="321.1" r="2.4" fill="#ffffff" stroke="#34c759" stroke-width="1.6"/>
+<circle cx="249.2" cy="322.6" r="2.4" fill="#ffffff" stroke="#34c759" stroke-width="1.6"/>
+<circle cx="273.6" cy="322.2" r="2.4" fill="#ffffff" stroke="#34c759" stroke-width="1.6"/>
+<circle cx="298.1" cy="321.1" r="2.4" fill="#ffffff" stroke="#34c759" stroke-width="1.6"/>
+<circle cx="322.5" cy="318.9" r="2.4" fill="#ffffff" stroke="#34c759" stroke-width="1.6"/>
+<circle cx="346.9" cy="280.2" r="2.4" fill="#ffffff" stroke="#34c759" stroke-width="1.6"/>
+<circle cx="371.4" cy="296.0" r="2.4" fill="#ffffff" stroke="#34c759" stroke-width="1.6"/>
+<circle cx="395.8" cy="308.4" r="2.4" fill="#ffffff" stroke="#34c759" stroke-width="1.6"/>
+<text x="66.0" y="344.0" font-family="-apple-system,'SF Pro Text','SF Pro Display','Segoe UI','Microsoft YaHei UI','PingFang SC','Hiragino Sans GB',sans-serif" font-size="10" font-weight="400" fill="#86868b" text-anchor="start">12-19</text>
+<text x="237.0" y="344.0" font-family="-apple-system,'SF Pro Text','SF Pro Display','Segoe UI','Microsoft YaHei UI','PingFang SC','Hiragino Sans GB',sans-serif" font-size="10" font-weight="400" fill="#86868b" text-anchor="middle">12-26</text>
+<text x="408.0" y="344.0" font-family="-apple-system,'SF Pro Text','SF Pro Display','Segoe UI','Microsoft YaHei UI','PingFang SC','Hiragino Sans GB',sans-serif" font-size="10" font-weight="400" fill="#86868b" text-anchor="end">01-01</text>
+<text x="44.0" y="362.0" font-family="-apple-system,'SF Pro Text','SF Pro Display','Segoe UI','Microsoft YaHei UI','PingFang SC','Hiragino Sans GB',sans-serif" font-size="10.5" font-weight="400" fill="#86868b" text-anchor="start">累计记录 1,029 次浏览（自 2026-12-15）· 数据来源 GitHub Traffic API</text>
 <text x="472.0" y="90.0" font-family="-apple-system,'SF Pro Text','SF Pro Display','Segoe UI','Microsoft YaHei UI','PingFang SC','Hiragino Sans GB',sans-serif" font-size="13" font-weight="600" fill="#6e6e73" text-anchor="start">Star 数 · 累计</text>
-<text x="472.0" y="146.0" font-family="-apple-system,'SF Pro Text','SF Pro Display','Segoe UI','Microsoft YaHei UI','PingFang SC','Hiragino Sans GB',sans-serif" font-size="40" font-weight="700" fill="#1d1d1f" text-anchor="start">21</text>
-<text x="517.6" y="146.0" font-family="-apple-system,'SF Pro Text','SF Pro Display','Segoe UI','Microsoft YaHei UI','PingFang SC','Hiragino Sans GB',sans-serif" font-size="13" font-weight="400" fill="#6e6e73" text-anchor="start">个 Star · 自 12-03</text>
+<text x="472.0" y="146.0" font-family="-apple-system,'SF Pro Text','SF Pro Display','Segoe UI','Microsoft YaHei UI','PingFang SC','Hiragino Sans GB',sans-serif" font-size="40" font-weight="700" fill="#1d1d1f" text-anchor="start">22</text>
+<text x="527.6" y="146.0" font-family="-apple-system,'SF Pro Text','SF Pro Display','Segoe UI','Microsoft YaHei UI','PingFang SC','Hiragino Sans GB',sans-serif" font-size="13" font-weight="400" fill="#6e6e73" text-anchor="start">个 Star · 自 12-03</text>
 <line x1="494.0" y1="326.0" x2="836.0" y2="326.0" stroke="#d2d2d7" stroke-width="1"/>
 <text x="486.0" y="329.5" font-family="-apple-system,'SF Pro Text','SF Pro Display','Segoe UI','Microsoft YaHei UI','PingFang SC','Hiragino Sans GB',sans-serif" font-size="10" font-weight="400" fill="#86868b" text-anchor="end">0</text>
 <line x1="494.0" y1="276.0" x2="836.0" y2="276.0" stroke="#e5e5ea" stroke-width="1"/>
@@ -72,10 +72,10 @@
 <text x="486.0" y="229.5" font-family="-apple-system,'SF Pro Text','SF Pro Display','Segoe UI','Microsoft YaHei UI','PingFang SC','Hiragino Sans GB',sans-serif" font-size="10" font-weight="400" fill="#86868b" text-anchor="end">20</text>
 <line x1="494.0" y1="176.0" x2="836.0" y2="176.0" stroke="#e5e5ea" stroke-width="1"/>
 <text x="486.0" y="179.5" font-family="-apple-system,'SF Pro Text','SF Pro Display','Segoe UI','Microsoft YaHei UI','PingFang SC','Hiragino Sans GB',sans-serif" font-size="10" font-weight="400" fill="#86868b" text-anchor="end">30</text>
-<path d="M 494.0,321.0 H 505.8 V 321.0 H 517.6 V 321.0 H 529.4 V 316.0 H 541.2 V 311.0 H 553.0 V 311.0 H 564.8 V 291.0 H 576.6 V 286.0 H 588.3 V 276.0 H 600.1 V 271.0 H 611.9 V 271.0 H 623.7 V 271.0 H 635.5 V 271.0 H 647.3 V 271.0 H 659.1 V 271.0 H 670.9 V 266.0 H 682.7 V 261.0 H 694.5 V 261.0 H 706.3 V 261.0 H 718.1 V 261.0 H 729.9 V 261.0 H 741.7 V 261.0 H 753.4 V 261.0 H 765.2 V 261.0 H 777.0 V 256.0 H 788.8 V 256.0 H 800.6 V 256.0 H 812.4 V 231.0 H 824.2 V 226.0 H 836.0 V 221.0 L 836.0,326.0 L 494.0,326.0 Z" fill="url(#gStars)" stroke="none"/><path d="M 494.0,321.0 H 505.8 V 321.0 H 517.6 V 321.0 H 529.4 V 316.0 H 541.2 V 311.0 H 553.0 V 311.0 H 564.8 V 291.0 H 576.6 V 286.0 H 588.3 V 276.0 H 600.1 V 271.0 H 611.9 V 271.0 H 623.7 V 271.0 H 635.5 V 271.0 H 647.3 V 271.0 H 659.1 V 271.0 H 670.9 V 266.0 H 682.7 V 261.0 H 694.5 V 261.0 H 706.3 V 261.0 H 718.1 V 261.0 H 729.9 V 261.0 H 741.7 V 261.0 H 753.4 V 261.0 H 765.2 V 261.0 H 777.0 V 256.0 H 788.8 V 256.0 H 800.6 V 256.0 H 812.4 V 231.0 H 824.2 V 226.0 H 836.0 V 221.0" fill="none" stroke="#0071e3" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="836.0" cy="221.0" r="4" fill="#0071e3" stroke="#ffffff" stroke-width="2"/>
+<path d="M 494.0,321.0 H 505.4 V 321.0 H 516.8 V 321.0 H 528.2 V 316.0 H 539.6 V 311.0 H 551.0 V 311.0 H 562.4 V 291.0 H 573.8 V 286.0 H 585.2 V 276.0 H 596.6 V 271.0 H 608.0 V 271.0 H 619.4 V 271.0 H 630.8 V 271.0 H 642.2 V 271.0 H 653.6 V 271.0 H 665.0 V 266.0 H 676.4 V 261.0 H 687.8 V 261.0 H 699.2 V 261.0 H 710.6 V 261.0 H 722.0 V 261.0 H 733.4 V 261.0 H 744.8 V 261.0 H 756.2 V 261.0 H 767.6 V 256.0 H 779.0 V 256.0 H 790.4 V 256.0 H 801.8 V 231.0 H 813.2 V 226.0 H 824.6 V 216.0 H 836.0 V 216.0 L 836.0,326.0 L 494.0,326.0 Z" fill="url(#gStars)" stroke="none"/><path d="M 494.0,321.0 H 505.4 V 321.0 H 516.8 V 321.0 H 528.2 V 316.0 H 539.6 V 311.0 H 551.0 V 311.0 H 562.4 V 291.0 H 573.8 V 286.0 H 585.2 V 276.0 H 596.6 V 271.0 H 608.0 V 271.0 H 619.4 V 271.0 H 630.8 V 271.0 H 642.2 V 271.0 H 653.6 V 271.0 H 665.0 V 266.0 H 676.4 V 261.0 H 687.8 V 261.0 H 699.2 V 261.0 H 710.6 V 261.0 H 722.0 V 261.0 H 733.4 V 261.0 H 744.8 V 261.0 H 756.2 V 261.0 H 767.6 V 256.0 H 779.0 V 256.0 H 790.4 V 256.0 H 801.8 V 231.0 H 813.2 V 226.0 H 824.6 V 216.0 H 836.0 V 216.0" fill="none" stroke="#0071e3" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="836.0" cy="216.0" r="4" fill="#0071e3" stroke="#ffffff" stroke-width="2"/>
 <text x="494.0" y="344.0" font-family="-apple-system,'SF Pro Text','SF Pro Display','Segoe UI','Microsoft YaHei UI','PingFang SC','Hiragino Sans GB',sans-serif" font-size="10" font-weight="400" fill="#86868b" text-anchor="start">12-03</text>
-<text x="665.0" y="344.0" font-family="-apple-system,'SF Pro Text','SF Pro Display','Segoe UI','Microsoft YaHei UI','PingFang SC','Hiragino Sans GB',sans-serif" font-size="10" font-weight="400" fill="#86868b" text-anchor="middle">12-17</text>
-<text x="836.0" y="344.0" font-family="-apple-system,'SF Pro Text','SF Pro Display','Segoe UI','Microsoft YaHei UI','PingFang SC','Hiragino Sans GB',sans-serif" font-size="10" font-weight="400" fill="#86868b" text-anchor="end">01-01</text>
+<text x="665.0" y="344.0" font-family="-apple-system,'SF Pro Text','SF Pro Display','Segoe UI','Microsoft YaHei UI','PingFang SC','Hiragino Sans GB',sans-serif" font-size="10" font-weight="400" fill="#86868b" text-anchor="middle">12-18</text>
+<text x="836.0" y="344.0" font-family="-apple-system,'SF Pro Text','SF Pro Display','Segoe UI','Microsoft YaHei UI','PingFang SC','Hiragino Sans GB',sans-serif" font-size="10" font-weight="400" fill="#86868b" text-anchor="end">01-02</text>
 <text x="472.0" y="362.0" font-family="-apple-system,'SF Pro Text','SF Pro Display','Segoe UI','Microsoft YaHei UI','PingFang SC','Hiragino Sans GB',sans-serif" font-size="10.5" font-weight="400" fill="#86868b" text-anchor="start">数据来源 GitHub Stargazers API（按每个 Star 的时间累计）</text>
 </svg>
